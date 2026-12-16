@@ -1,0 +1,676 @@
+{
+  "asset_sha256": {
+    "bamboo_jungle.biome.json": "718e63adfb259aa4c2fad9b3d025f5696e8a5f87adee8f71f1a4009c1a7796c9",
+    "bamboo_jungle_hills.biome.json": "d5b1106eeb76a0762702add6acb0453a9e20aef6de3eaac75abd65db4abd857d",
+    "basalt_deltas.biome.json": "3faa017d844431778e55d72ba87de045275db656ec3c33de7fb863615e34e103",
+    "beach.biome.json": "96adb3294460f5b0d781346d1cd2be0ae76ee058c7070eda79a051e34a0e2ac3",
+    "birch_forest.biome.json": "cec4216b59b72bd172bfddd8db49ed0b4b84b06098e1e30ed0de2e2b799dfa7c",
+    "birch_forest_hills.biome.json": "9410ab8f387c77749b1a05523e43f7bbd165ec252bc98ffc0f58c7a989fff148",
+    "birch_forest_hills_mutated.biome.json": "90bfff4f2f8231429d039478b763f838bf012cfd5dc8739165704cdf7b16cb76",
+    "birch_forest_mutated.biome.json": "e5656d22b916161ed7a9ea58ac1b55bae7820987f2708feef200c4b166ba65be",
+    "cold_beach.biome.json": "81234a1900a88e876e7434f40a8bc27c17a56fa052690faf5ee75598689c3fe2",
+    "cold_ocean.biome.json": "d57034f9f094efecdbfed13b84952f415e6b7469b14805eff2d186f6db3bae16",
+    "cold_taiga.biome.json": "25ae0254d1bba4b1fe7aede6277426f2f220c6f386ddfb5c077dcdbbe2f35fa2",
+    "cold_taiga_hills.biome.json": "cf3dc32c53c90495190f0e7a58be2f2cc41d17f47cae80bc1351a75c2fef0cb3",
+    "cold_taiga_mutated.biome.json": "322e63560d618a847b606ec3b6c678be6ffa7e4891915ca61b6bff7845d363ad",
+    "crimson_forest.biome.json": "3225f65b4bd60f890ae4fd4adbae0967ceeae43868b0a47c4e11fa01803696dd",
+    "deep_cold_ocean.biome.json": "104228bf2d6557742a1307809c934715eeec2e5b784ba180debf81ce832f7fe3",
+    "deep_dark.biome.json": "0eafaff44f7a25ea38e71dfb394f9d90083f7adef69842435237e5af88fe80fb",
+    "deep_frozen_ocean.biome.json": "a3e4cbef5da8e33c5856885f877715d1d0bf3cd3d2acc9cd32b5fdc1f07054e8",
+    "deep_lukewarm_ocean.biome.json": "69385a81e3c2168505cb2624cafb2f92b4bc9b6d8e8a478b168fde634fd979b7",
+    "deep_ocean.biome.json": "6733ce68410971d7ce7f2ed70ad3b17ca5db5d5361feadbfe285acfabaa15326",
+    "deep_warm_ocean.biome.json": "d5c2c15fcd6f4f295f800ff79a8ad94243c22396e81baa649fa2a54913b3e85c",
+    "desert.biome.json": "49bbb6a66adce71bcb449643867e6ead43e87e01a08de88aad7e4c175895b770",
+    "desert_hills.biome.json": "2cb1a95d6beef2c913fd080cd03192569f605ab5a4497f6625951de97848d95d",
+    "desert_mutated.biome.json": "9d07212a73f78aaf451ae30f23108d2134299d90ff5cb173ab4dde07a4fbc0d4",
+    "dripstone_caves.biome.json": "c7bb86c5f953ee526581aa95f69764c17d74c7b5e805614d66c0d5232793557c",
+    "extreme_hills.biome.json": "15d44d3e67684501b9a593b72acf826c6f07ad61511ce7e1f5436c5b9213e162",
+    "extreme_hills_edge.biome.json": "8bf6bd0bf781f0a2a6fa7a6c33ac371da01920dd3d1c177d092363ccf1184e57",
+    "extreme_hills_mutated.biome.json": "b0df384ac709f727ad57e63d94f08d9d00da7ac67625217143ff2a195dd421aa",
+    "extreme_hills_plus_trees.biome.json": "87193f2a53bbe379678ed62de760151a9e289255c25ed29f0a37272c7e15a29e",
+    "extreme_hills_plus_trees_mutated.biome.json": "4d912f0fa77e81148800f0c9d9ec7471a292e47db7912434ad1c9e31bddbec45",
+    "flower_forest.biome.json": "2a47ab12b4ce97e39ad919e48523558cb7ab495e231414cadca04cfb075db1db",
+    "forest.biome.json": "173171516b76d131914328e0b0f2713bbfd175a4e0c4bb664ea77bc2f6e57a9a",
+    "forest_hills.biome.json": "a832b301e63d33349e524878bacc84f522b404e88d6bba8d1cf655cc44fa54e9",
+    "frozen_ocean.biome.json": "37afb3fba6b5b64bb031c8125df6f963f45cdfb2008590a41a8a0ea781f3a238",
+    "frozen_peaks.biome.json": "a69b7d67b21b6842f908b444c2328aa77c065e3b607f709329ec67a2e68e952f",
+    "frozen_river.biome.json": "703eeb95e4fbc8f98ef69ef6bd52aa92a3cc7a40c062e854cd8bbc76dc578614",
+    "grove.biome.json": "287e3dc8b5bb86382b023090de89cd81a99154549845c2e3908ce6ba48cd8501",
+    "hell.biome.json": "c69a5eea3a82f7caf136a6107f38328a58796c90f94342c402b5d32050e8a25d",
+    "ice_mountains.biome.json": "8049f6a792bb5525c545ba01034bb90b6da2b8ddd36dbd4534dd2a5fc2a3e723",
+    "ice_plains.biome.json": "e526644f26abf30672e2d108114eb27199cf3996e9ae0584227f1ae529db0705",
+    "ice_plains_spikes.biome.json": "7c0468a07dc599eba71dc1cfa3c1b2dbb0aafd973e413f86cb86c3d1eee80748",
+    "jagged_peaks.biome.json": "da3d5ce91ad286b4b3b716b174536d0377776b49f12afe51c4586b0e45b7e767",
+    "jungle.biome.json": "90f99a98c8d33efd8431204aa379ddd83da5c89b8e4ae2270d6bf4ecd5afd3d7",
+    "jungle_edge.biome.json": "5306015dcd0d9ac9cf74ffd83a7a2bdcf071350ae80543afa2a5e16911446383",
+    "jungle_edge_mutated.biome.json": "469aa3f69aace03f7bb1bbf1ce0be1171832c8a152a3ad69b63032248225049d",
+    "jungle_hills.biome.json": "a3e78c6b393395e1ea1bf3ec1eaa786ba8950a843b796773e5b206f65bf0e71c",
+    "jungle_mutated.biome.json": "779e7a21e61ccfb9be6cb6436ba001275a7001efd2ad4022a60e6e81d459ad8b",
+    "legacy_frozen_ocean.biome.json": "8becf20a118394a6edfe0bb8ec563885c973164cac4b6e9cfe8a4db903f87c5a",
+    "lukewarm_ocean.biome.json": "5e49f357f2978d926828a5d939db051a615f418486342438b27eab1c27626476",
+    "lush_caves.biome.json": "9398e6026993ac894c891d58555b3e15387ca1f382b31b795758dcf74f7cb364",
+    "meadow.biome.json": "59793ef39b85828fc8957702063e4593ba3ba035f2864280e193d9350c17507f",
+    "mega_taiga.biome.json": "1afa055d53a40cd9a96ec6b8e821614c2a086871223a6e89e8540a428fa5a9ab",
+    "mega_taiga_hills.biome.json": "2277ce9629bd735bb5e7c90105d662ddf0f2a4c1caa1b78ce465ae4aee818135",
+    "mesa.biome.json": "055e8b5a3f70ed61196797835899377600bb5b794da9dcb39042959acbdb2e7b",
+    "mesa_bryce.biome.json": "9fe1a2fddba983051856b5aebe714b741b2b317b4e2ad6a952f4ad699847f390",
+    "mesa_plateau.biome.json": "f7d4b70d6743cac6f46ce09f20901ca8994cc459ac10061bee2649ad8c2b003f",
+    "mesa_plateau_mutated.biome.json": "b4c55fe8deaff7c88906c96070fc614492cbd22de0efafb9e12225e2667a71ec",
+    "mesa_plateau_stone.biome.json": "12b5a40de779e3d66f1f7f221b0a350658368a52328ec6d1a18b970e3706070b",
+    "mesa_plateau_stone_mutated.biome.json": "0fed604e7174fefdaf6b89a98b804658947539f06f49aa9866999040fd8da21c",
+    "mushroom_island.biome.json": "5d4b869d4e20db5c3411282b72d846d308b3493cfee6cd5a54f26b37d97d364f",
+    "mushroom_island_shore.biome.json": "2c7bc803c687bec8a3fed976b8f5fa1ab97358c26970cff3ab9440a94082a2f6",
+    "ocean.biome.json": "5f8b3f2483f4ffb8dbc58ae470164f39ed6bd449c914ca4b2808515dbddb040b",
+    "plains.biome.json": "ada6e66e85f77f4ddcfb5e5c0bfa1a7ffeb94e123b4427fb8a5d1d2f2326c3f4",
+    "redwood_taiga_hills_mutated.biome.json": "6b8911c8dc32265d283a37aaa0b2f1af40fe2b6756960f469b500475aad39c35",
+    "redwood_taiga_mutated.biome.json": "a3958836a2d0ce0077f9b38a793a0feab57f1a0ede175d32dbc5f6dc20ed600f",
+    "river.biome.json": "c5a98dae68695251fbe5d16cf665706ae074bc1b251d2d0fef29f3784b629d97",
+    "roofed_forest.biome.json": "5a6639f11ddbf2f323dc3445764eda3d389a43787f6e4993e43dc1dc9f86b072",
+    "roofed_forest_mutated.biome.json": "c4c983a17de3499bc89fd1ae05c4968982508b7f710116335fa6a8c5caafc946",
+    "savanna.biome.json": "c349c1194bee6846595c7b94c747bdad829e2e4d88d02a30d870f307a4d18f51",
+    "savanna_mutated.biome.json": "e6a897988f682a706b5910067a1de9e4e278ff480001b9461af492b0729d21bc",
+    "savanna_plateau.biome.json": "9640d20450d37105dc9fac839c990ef166abe312fddf8a6944f1562a9f2e68cc",
+    "savanna_plateau_mutated.biome.json": "069624c8c239e8784728e8713a39a6ef595f8b342e6aa623967e82c1307e53c4",
+    "snowy_slopes.biome.json": "3ae4f07e00c0537fbbcfc7f7c5e6e665ceadc8c2d3be7ca32267581c2885ab53",
+    "soulsand_valley.biome.json": "ee1b774c308f4b3c1936cdd90f6bc040c540102e05d47a7c9fd615908dc73951",
+    "stone_beach.biome.json": "6cb6b65a45454889a017d7e298d59ba21d5f29c102863edc62d0992d2685b798",
+    "stony_peaks.biome.json": "de7b1e57cccebf6927ccecef2a055a217bd55fddf00f18132753b6d5e9c29eec",
+    "sunflower_plains.biome.json": "05667ac205ecb9f365b6d45a06bb55298d72263b2b1f0a5c53887f223930484b",
+    "swampland.biome.json": "05ca7ac0e03ad01888ee5a9b5a616fb9a779677c3fcdbceaaf362bf131069e90",
+    "swampland_mutated.biome.json": "384746a6f4e9f4dcfd3434037717e6b2bb45d82b70c7b65e967d97723c98cea3",
+    "taiga.biome.json": "490b688bc51cd143d11917e3f9ab30606ab5116e3d6fbf82f1cb8cb0ecedb146",
+    "taiga_hills.biome.json": "cd4388744092185fa7b4d8d298faf376054b9fe4206a1aed652c989e91b395bc",
+    "taiga_mutated.biome.json": "646c193730b33a3854bc41b18abda759e8317d07b4b85ce153f291c6305bef02",
+    "the_end.biome.json": "ca5aaabc26b5e6387cbfe760c4d255007ac70108a12b31a172a1a561f6cb4a4a",
+    "warm_ocean.biome.json": "f2997ffbc6d06b32976ba3f009a881cf54624ee0660893e6b3fe661ed6303d8d",
+    "warped_forest.biome.json": "0c2a9b6779344d4a23c1aae665d451c1a95ed9a5ee7376833cd1fa414f9c6557"
+  },
+  "biomes": [
+    {
+      "biome": "bamboo_jungle",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "bamboo_jungle_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "basalt_deltas",
+      "components": [
+        "minecraft:capped_surface"
+      ],
+      "mask": 16
+    },
+    {
+      "biome": "beach",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "birch_forest",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "birch_forest_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "birch_forest_hills_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "birch_forest_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "cold_beach",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "cold_ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "cold_taiga",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "cold_taiga_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "cold_taiga_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "crimson_forest",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "deep_cold_ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "deep_dark",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "deep_frozen_ocean",
+      "components": [
+        "minecraft:frozen_ocean_surface"
+      ],
+      "mask": 5
+    },
+    {
+      "biome": "deep_lukewarm_ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "deep_ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "deep_warm_ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "desert",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "desert_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "desert_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "dripstone_caves",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "extreme_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "extreme_hills_edge",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "extreme_hills_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "extreme_hills_plus_trees",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "extreme_hills_plus_trees_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "flower_forest",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "forest",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "forest_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "frozen_ocean",
+      "components": [
+        "minecraft:frozen_ocean_surface"
+      ],
+      "mask": 5
+    },
+    {
+      "biome": "frozen_peaks",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "frozen_river",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "grove",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "hell",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "ice_mountains",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "ice_plains",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "ice_plains_spikes",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "jagged_peaks",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "jungle",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "jungle_edge",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "jungle_edge_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "jungle_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "jungle_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "legacy_frozen_ocean",
+      "components": [],
+      "mask": 0
+    },
+    {
+      "biome": "lukewarm_ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "lush_caves",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "meadow",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "mega_taiga",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "mega_taiga_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "mesa",
+      "components": [
+        "minecraft:mesa_surface"
+      ],
+      "mask": 65
+    },
+    {
+      "biome": "mesa_bryce",
+      "components": [
+        "minecraft:mesa_surface"
+      ],
+      "mask": 65
+    },
+    {
+      "biome": "mesa_plateau",
+      "components": [
+        "minecraft:mesa_surface"
+      ],
+      "mask": 65
+    },
+    {
+      "biome": "mesa_plateau_mutated",
+      "components": [
+        "minecraft:mesa_surface"
+      ],
+      "mask": 65
+    },
+    {
+      "biome": "mesa_plateau_stone",
+      "components": [
+        "minecraft:mesa_surface"
+      ],
+      "mask": 65
+    },
+    {
+      "biome": "mesa_plateau_stone_mutated",
+      "components": [
+        "minecraft:mesa_surface"
+      ],
+      "mask": 65
+    },
+    {
+      "biome": "mushroom_island",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "mushroom_island_shore",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "plains",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "redwood_taiga_hills_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "redwood_taiga_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "river",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "roofed_forest",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "roofed_forest_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "savanna",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "savanna_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "savanna_plateau",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "savanna_plateau_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "snowy_slopes",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "soulsand_valley",
+      "components": [
+        "minecraft:capped_surface"
+      ],
+      "mask": 16
+    },
+    {
+      "biome": "stone_beach",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "stony_peaks",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "sunflower_plains",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "swampland",
+      "components": [
+        "minecraft:swamp_surface"
+      ],
+      "mask": 3
+    },
+    {
+      "biome": "swampland_mutated",
+      "components": [
+        "minecraft:swamp_surface"
+      ],
+      "mask": 3
+    },
+    {
+      "biome": "taiga",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "taiga_hills",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "taiga_mutated",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "the_end",
+      "components": [
+        "minecraft:the_end_surface"
+      ],
+      "mask": 32
+    },
+    {
+      "biome": "warm_ocean",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    },
+    {
+      "biome": "warped_forest",
+      "components": [
+        "minecraft:surface_parameters"
+      ],
+      "mask": 1
+    }
+  ]
+}

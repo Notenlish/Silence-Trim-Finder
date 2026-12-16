@@ -50,6 +50,12 @@ extern "C"
 
 int setupTerrainNoise(TerrainNoise *params, int mc, int flags);
 
+/* Shared terrain-factor graph. ss must have zeroed unused storage and room
+ * for 25 spline nodes and 43 fixed values. Returns pointers owned by ss.
+ * Does not initialize noise or choose an edition's sampling/height algorithm.
+ */
+Spline *createTerrainFactorSpline(SplineStack *ss);
+
 /**
  * Initialise terrain noise parameters with the world seed.
  *

@@ -1,0 +1,863 @@
+{
+  "aggregate_sha256": "c8dd2bc41e25de03c5a355100bb2be4587e0ae013678773d724cddb2aa3d6cb7",
+  "asset_count": 84,
+  "biomes": [
+    {
+      "file": "bamboo_jungle.biome.json",
+      "identifier": "bamboo_jungle",
+      "sha256": "718e63adfb259aa4c2fad9b3d025f5696e8a5f87adee8f71f1a4009c1a7796c9",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.95,
+      "temperature_bits": "3f733333"
+    },
+    {
+      "file": "bamboo_jungle_hills.biome.json",
+      "identifier": "bamboo_jungle_hills",
+      "sha256": "d5b1106eeb76a0762702add6acb0453a9e20aef6de3eaac75abd65db4abd857d",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.95,
+      "temperature_bits": "3f733333"
+    },
+    {
+      "file": "basalt_deltas.biome.json",
+      "identifier": "basalt_deltas",
+      "sha256": "3faa017d844431778e55d72ba87de045275db656ec3c33de7fb863615e34e103",
+      "surface_components": [
+        "minecraft:capped_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "beach.biome.json",
+      "identifier": "beach",
+      "sha256": "96adb3294460f5b0d781346d1cd2be0ae76ee058c7070eda79a051e34a0e2ac3",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.8,
+      "temperature_bits": "3f4ccccd"
+    },
+    {
+      "file": "birch_forest.biome.json",
+      "identifier": "birch_forest",
+      "sha256": "cec4216b59b72bd172bfddd8db49ed0b4b84b06098e1e30ed0de2e2b799dfa7c",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.6,
+      "temperature_bits": "3f19999a"
+    },
+    {
+      "file": "birch_forest_hills.biome.json",
+      "identifier": "birch_forest_hills",
+      "sha256": "9410ab8f387c77749b1a05523e43f7bbd165ec252bc98ffc0f58c7a989fff148",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.6,
+      "temperature_bits": "3f19999a"
+    },
+    {
+      "file": "birch_forest_hills_mutated.biome.json",
+      "identifier": "birch_forest_hills_mutated",
+      "sha256": "90bfff4f2f8231429d039478b763f838bf012cfd5dc8739165704cdf7b16cb76",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.7,
+      "temperature_bits": "3f333333"
+    },
+    {
+      "file": "birch_forest_mutated.biome.json",
+      "identifier": "birch_forest_mutated",
+      "sha256": "e5656d22b916161ed7a9ea58ac1b55bae7820987f2708feef200c4b166ba65be",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.7,
+      "temperature_bits": "3f333333"
+    },
+    {
+      "file": "cold_beach.biome.json",
+      "identifier": "cold_beach",
+      "sha256": "81234a1900a88e876e7434f40a8bc27c17a56fa052690faf5ee75598689c3fe2",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.05,
+      "temperature_bits": "3d4ccccd"
+    },
+    {
+      "file": "cold_ocean.biome.json",
+      "identifier": "cold_ocean",
+      "sha256": "d57034f9f094efecdbfed13b84952f415e6b7469b14805eff2d186f6db3bae16",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "cold_taiga.biome.json",
+      "identifier": "cold_taiga",
+      "sha256": "25ae0254d1bba4b1fe7aede6277426f2f220c6f386ddfb5c077dcdbbe2f35fa2",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": -0.5,
+      "temperature_bits": "bf000000"
+    },
+    {
+      "file": "cold_taiga_hills.biome.json",
+      "identifier": "cold_taiga_hills",
+      "sha256": "cf3dc32c53c90495190f0e7a58be2f2cc41d17f47cae80bc1351a75c2fef0cb3",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": -0.5,
+      "temperature_bits": "bf000000"
+    },
+    {
+      "file": "cold_taiga_mutated.biome.json",
+      "identifier": "cold_taiga_mutated",
+      "sha256": "322e63560d618a847b606ec3b6c678be6ffa7e4891915ca61b6bff7845d363ad",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": -0.5,
+      "temperature_bits": "bf000000"
+    },
+    {
+      "file": "crimson_forest.biome.json",
+      "identifier": "crimson_forest",
+      "sha256": "3225f65b4bd60f890ae4fd4adbae0967ceeae43868b0a47c4e11fa01803696dd",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "deep_cold_ocean.biome.json",
+      "identifier": "deep_cold_ocean",
+      "sha256": "104228bf2d6557742a1307809c934715eeec2e5b784ba180debf81ce832f7fe3",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "deep_dark.biome.json",
+      "identifier": "deep_dark",
+      "sha256": "0eafaff44f7a25ea38e71dfb394f9d90083f7adef69842435237e5af88fe80fb",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.8,
+      "temperature_bits": "3f4ccccd"
+    },
+    {
+      "file": "deep_frozen_ocean.biome.json",
+      "identifier": "deep_frozen_ocean",
+      "sha256": "a3e4cbef5da8e33c5856885f877715d1d0bf3cd3d2acc9cd32b5fdc1f07054e8",
+      "surface_components": [
+        "minecraft:frozen_ocean_surface"
+      ],
+      "temperature": 0.0,
+      "temperature_bits": "00000000"
+    },
+    {
+      "file": "deep_lukewarm_ocean.biome.json",
+      "identifier": "deep_lukewarm_ocean",
+      "sha256": "69385a81e3c2168505cb2624cafb2f92b4bc9b6d8e8a478b168fde634fd979b7",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "deep_ocean.biome.json",
+      "identifier": "deep_ocean",
+      "sha256": "6733ce68410971d7ce7f2ed70ad3b17ca5db5d5361feadbfe285acfabaa15326",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "deep_warm_ocean.biome.json",
+      "identifier": "deep_warm_ocean",
+      "sha256": "d5c2c15fcd6f4f295f800ff79a8ad94243c22396e81baa649fa2a54913b3e85c",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "desert.biome.json",
+      "identifier": "desert",
+      "sha256": "49bbb6a66adce71bcb449643867e6ead43e87e01a08de88aad7e4c175895b770",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "desert_hills.biome.json",
+      "identifier": "desert_hills",
+      "sha256": "2cb1a95d6beef2c913fd080cd03192569f605ab5a4497f6625951de97848d95d",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "desert_mutated.biome.json",
+      "identifier": "desert_mutated",
+      "sha256": "9d07212a73f78aaf451ae30f23108d2134299d90ff5cb173ab4dde07a4fbc0d4",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "dripstone_caves.biome.json",
+      "identifier": "dripstone_caves",
+      "sha256": "c7bb86c5f953ee526581aa95f69764c17d74c7b5e805614d66c0d5232793557c",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.2,
+      "temperature_bits": "3e4ccccd"
+    },
+    {
+      "file": "extreme_hills.biome.json",
+      "identifier": "extreme_hills",
+      "sha256": "15d44d3e67684501b9a593b72acf826c6f07ad61511ce7e1f5436c5b9213e162",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.2,
+      "temperature_bits": "3e4ccccd"
+    },
+    {
+      "file": "extreme_hills_edge.biome.json",
+      "identifier": "extreme_hills_edge",
+      "sha256": "8bf6bd0bf781f0a2a6fa7a6c33ac371da01920dd3d1c177d092363ccf1184e57",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.2,
+      "temperature_bits": "3e4ccccd"
+    },
+    {
+      "file": "extreme_hills_mutated.biome.json",
+      "identifier": "extreme_hills_mutated",
+      "sha256": "b0df384ac709f727ad57e63d94f08d9d00da7ac67625217143ff2a195dd421aa",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.2,
+      "temperature_bits": "3e4ccccd"
+    },
+    {
+      "file": "extreme_hills_plus_trees.biome.json",
+      "identifier": "extreme_hills_plus_trees",
+      "sha256": "87193f2a53bbe379678ed62de760151a9e289255c25ed29f0a37272c7e15a29e",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.2,
+      "temperature_bits": "3e4ccccd"
+    },
+    {
+      "file": "extreme_hills_plus_trees_mutated.biome.json",
+      "identifier": "extreme_hills_plus_trees_mutated",
+      "sha256": "4d912f0fa77e81148800f0c9d9ec7471a292e47db7912434ad1c9e31bddbec45",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.2,
+      "temperature_bits": "3e4ccccd"
+    },
+    {
+      "file": "flower_forest.biome.json",
+      "identifier": "flower_forest",
+      "sha256": "2a47ab12b4ce97e39ad919e48523558cb7ab495e231414cadca04cfb075db1db",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.7,
+      "temperature_bits": "3f333333"
+    },
+    {
+      "file": "forest.biome.json",
+      "identifier": "forest",
+      "sha256": "173171516b76d131914328e0b0f2713bbfd175a4e0c4bb664ea77bc2f6e57a9a",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.7,
+      "temperature_bits": "3f333333"
+    },
+    {
+      "file": "forest_hills.biome.json",
+      "identifier": "forest_hills",
+      "sha256": "a832b301e63d33349e524878bacc84f522b404e88d6bba8d1cf655cc44fa54e9",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.7,
+      "temperature_bits": "3f333333"
+    },
+    {
+      "file": "frozen_ocean.biome.json",
+      "identifier": "frozen_ocean",
+      "sha256": "37afb3fba6b5b64bb031c8125df6f963f45cdfb2008590a41a8a0ea781f3a238",
+      "surface_components": [
+        "minecraft:frozen_ocean_surface"
+      ],
+      "temperature": 0.0,
+      "temperature_bits": "00000000"
+    },
+    {
+      "file": "frozen_peaks.biome.json",
+      "identifier": "frozen_peaks",
+      "sha256": "a69b7d67b21b6842f908b444c2328aa77c065e3b607f709329ec67a2e68e952f",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": -0.7,
+      "temperature_bits": "bf333333"
+    },
+    {
+      "file": "frozen_river.biome.json",
+      "identifier": "frozen_river",
+      "sha256": "703eeb95e4fbc8f98ef69ef6bd52aa92a3cc7a40c062e854cd8bbc76dc578614",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.0,
+      "temperature_bits": "00000000"
+    },
+    {
+      "file": "grove.biome.json",
+      "identifier": "grove",
+      "sha256": "287e3dc8b5bb86382b023090de89cd81a99154549845c2e3908ce6ba48cd8501",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": -0.2,
+      "temperature_bits": "be4ccccd"
+    },
+    {
+      "file": "hell.biome.json",
+      "identifier": "hell",
+      "sha256": "c69a5eea3a82f7caf136a6107f38328a58796c90f94342c402b5d32050e8a25d",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "ice_mountains.biome.json",
+      "identifier": "ice_mountains",
+      "sha256": "8049f6a792bb5525c545ba01034bb90b6da2b8ddd36dbd4534dd2a5fc2a3e723",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.0,
+      "temperature_bits": "00000000"
+    },
+    {
+      "file": "ice_plains.biome.json",
+      "identifier": "ice_plains",
+      "sha256": "e526644f26abf30672e2d108114eb27199cf3996e9ae0584227f1ae529db0705",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.0,
+      "temperature_bits": "00000000"
+    },
+    {
+      "file": "ice_plains_spikes.biome.json",
+      "identifier": "ice_plains_spikes",
+      "sha256": "7c0468a07dc599eba71dc1cfa3c1b2dbb0aafd973e413f86cb86c3d1eee80748",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.0,
+      "temperature_bits": "00000000"
+    },
+    {
+      "file": "jagged_peaks.biome.json",
+      "identifier": "jagged_peaks",
+      "sha256": "da3d5ce91ad286b4b3b716b174536d0377776b49f12afe51c4586b0e45b7e767",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": -0.7,
+      "temperature_bits": "bf333333"
+    },
+    {
+      "file": "jungle.biome.json",
+      "identifier": "jungle",
+      "sha256": "90f99a98c8d33efd8431204aa379ddd83da5c89b8e4ae2270d6bf4ecd5afd3d7",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.95,
+      "temperature_bits": "3f733333"
+    },
+    {
+      "file": "jungle_edge.biome.json",
+      "identifier": "jungle_edge",
+      "sha256": "5306015dcd0d9ac9cf74ffd83a7a2bdcf071350ae80543afa2a5e16911446383",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.95,
+      "temperature_bits": "3f733333"
+    },
+    {
+      "file": "jungle_edge_mutated.biome.json",
+      "identifier": "jungle_edge_mutated",
+      "sha256": "469aa3f69aace03f7bb1bbf1ce0be1171832c8a152a3ad69b63032248225049d",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.95,
+      "temperature_bits": "3f733333"
+    },
+    {
+      "file": "jungle_hills.biome.json",
+      "identifier": "jungle_hills",
+      "sha256": "a3e78c6b393395e1ea1bf3ec1eaa786ba8950a843b796773e5b206f65bf0e71c",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.95,
+      "temperature_bits": "3f733333"
+    },
+    {
+      "file": "jungle_mutated.biome.json",
+      "identifier": "jungle_mutated",
+      "sha256": "779e7a21e61ccfb9be6cb6436ba001275a7001efd2ad4022a60e6e81d459ad8b",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.95,
+      "temperature_bits": "3f733333"
+    },
+    {
+      "file": "legacy_frozen_ocean.biome.json",
+      "identifier": "legacy_frozen_ocean",
+      "sha256": "8becf20a118394a6edfe0bb8ec563885c973164cac4b6e9cfe8a4db903f87c5a",
+      "surface_components": [],
+      "temperature": 0.0,
+      "temperature_bits": "00000000"
+    },
+    {
+      "file": "lukewarm_ocean.biome.json",
+      "identifier": "lukewarm_ocean",
+      "sha256": "5e49f357f2978d926828a5d939db051a615f418486342438b27eab1c27626476",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "lush_caves.biome.json",
+      "identifier": "lush_caves",
+      "sha256": "9398e6026993ac894c891d58555b3e15387ca1f382b31b795758dcf74f7cb364",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.9,
+      "temperature_bits": "3f666666"
+    },
+    {
+      "file": "meadow.biome.json",
+      "identifier": "meadow",
+      "sha256": "59793ef39b85828fc8957702063e4593ba3ba035f2864280e193d9350c17507f",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.3,
+      "temperature_bits": "3e99999a"
+    },
+    {
+      "file": "mega_taiga.biome.json",
+      "identifier": "mega_taiga",
+      "sha256": "1afa055d53a40cd9a96ec6b8e821614c2a086871223a6e89e8540a428fa5a9ab",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.3,
+      "temperature_bits": "3e99999a"
+    },
+    {
+      "file": "mega_taiga_hills.biome.json",
+      "identifier": "mega_taiga_hills",
+      "sha256": "2277ce9629bd735bb5e7c90105d662ddf0f2a4c1caa1b78ce465ae4aee818135",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.3,
+      "temperature_bits": "3e99999a"
+    },
+    {
+      "file": "mesa.biome.json",
+      "identifier": "mesa",
+      "sha256": "055e8b5a3f70ed61196797835899377600bb5b794da9dcb39042959acbdb2e7b",
+      "surface_components": [
+        "minecraft:mesa_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "mesa_bryce.biome.json",
+      "identifier": "mesa_bryce",
+      "sha256": "9fe1a2fddba983051856b5aebe714b741b2b317b4e2ad6a952f4ad699847f390",
+      "surface_components": [
+        "minecraft:mesa_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "mesa_plateau.biome.json",
+      "identifier": "mesa_plateau",
+      "sha256": "f7d4b70d6743cac6f46ce09f20901ca8994cc459ac10061bee2649ad8c2b003f",
+      "surface_components": [
+        "minecraft:mesa_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "mesa_plateau_mutated.biome.json",
+      "identifier": "mesa_plateau_mutated",
+      "sha256": "b4c55fe8deaff7c88906c96070fc614492cbd22de0efafb9e12225e2667a71ec",
+      "surface_components": [
+        "minecraft:mesa_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "mesa_plateau_stone.biome.json",
+      "identifier": "mesa_plateau_stone",
+      "sha256": "12b5a40de779e3d66f1f7f221b0a350658368a52328ec6d1a18b970e3706070b",
+      "surface_components": [
+        "minecraft:mesa_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "mesa_plateau_stone_mutated.biome.json",
+      "identifier": "mesa_plateau_stone_mutated",
+      "sha256": "0fed604e7174fefdaf6b89a98b804658947539f06f49aa9866999040fd8da21c",
+      "surface_components": [
+        "minecraft:mesa_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "mushroom_island.biome.json",
+      "identifier": "mushroom_island",
+      "sha256": "5d4b869d4e20db5c3411282b72d846d308b3493cfee6cd5a54f26b37d97d364f",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.9,
+      "temperature_bits": "3f666666"
+    },
+    {
+      "file": "mushroom_island_shore.biome.json",
+      "identifier": "mushroom_island_shore",
+      "sha256": "2c7bc803c687bec8a3fed976b8f5fa1ab97358c26970cff3ab9440a94082a2f6",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.9,
+      "temperature_bits": "3f666666"
+    },
+    {
+      "file": "ocean.biome.json",
+      "identifier": "ocean",
+      "sha256": "5f8b3f2483f4ffb8dbc58ae470164f39ed6bd449c914ca4b2808515dbddb040b",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "plains.biome.json",
+      "identifier": "plains",
+      "sha256": "ada6e66e85f77f4ddcfb5e5c0bfa1a7ffeb94e123b4427fb8a5d1d2f2326c3f4",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.8,
+      "temperature_bits": "3f4ccccd"
+    },
+    {
+      "file": "redwood_taiga_hills_mutated.biome.json",
+      "identifier": "redwood_taiga_hills_mutated",
+      "sha256": "6b8911c8dc32265d283a37aaa0b2f1af40fe2b6756960f469b500475aad39c35",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.3,
+      "temperature_bits": "3e99999a"
+    },
+    {
+      "file": "redwood_taiga_mutated.biome.json",
+      "identifier": "redwood_taiga_mutated",
+      "sha256": "a3958836a2d0ce0077f9b38a793a0feab57f1a0ede175d32dbc5f6dc20ed600f",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.25,
+      "temperature_bits": "3e800000"
+    },
+    {
+      "file": "river.biome.json",
+      "identifier": "river",
+      "sha256": "c5a98dae68695251fbe5d16cf665706ae074bc1b251d2d0fef29f3784b629d97",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "roofed_forest.biome.json",
+      "identifier": "roofed_forest",
+      "sha256": "5a6639f11ddbf2f323dc3445764eda3d389a43787f6e4993e43dc1dc9f86b072",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.7,
+      "temperature_bits": "3f333333"
+    },
+    {
+      "file": "roofed_forest_mutated.biome.json",
+      "identifier": "roofed_forest_mutated",
+      "sha256": "c4c983a17de3499bc89fd1ae05c4968982508b7f710116335fa6a8c5caafc946",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.7,
+      "temperature_bits": "3f333333"
+    },
+    {
+      "file": "savanna.biome.json",
+      "identifier": "savanna",
+      "sha256": "c349c1194bee6846595c7b94c747bdad829e2e4d88d02a30d870f307a4d18f51",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 1.2,
+      "temperature_bits": "3f99999a"
+    },
+    {
+      "file": "savanna_mutated.biome.json",
+      "identifier": "savanna_mutated",
+      "sha256": "e6a897988f682a706b5910067a1de9e4e278ff480001b9461af492b0729d21bc",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 1.1,
+      "temperature_bits": "3f8ccccd"
+    },
+    {
+      "file": "savanna_plateau.biome.json",
+      "identifier": "savanna_plateau",
+      "sha256": "9640d20450d37105dc9fac839c990ef166abe312fddf8a6944f1562a9f2e68cc",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 1.0,
+      "temperature_bits": "3f800000"
+    },
+    {
+      "file": "savanna_plateau_mutated.biome.json",
+      "identifier": "savanna_plateau_mutated",
+      "sha256": "069624c8c239e8784728e8713a39a6ef595f8b342e6aa623967e82c1307e53c4",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 1.0,
+      "temperature_bits": "3f800000"
+    },
+    {
+      "file": "snowy_slopes.biome.json",
+      "identifier": "snowy_slopes",
+      "sha256": "3ae4f07e00c0537fbbcfc7f7c5e6e665ceadc8c2d3be7ca32267581c2885ab53",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": -0.3,
+      "temperature_bits": "be99999a"
+    },
+    {
+      "file": "soulsand_valley.biome.json",
+      "identifier": "soulsand_valley",
+      "sha256": "ee1b774c308f4b3c1936cdd90f6bc040c540102e05d47a7c9fd615908dc73951",
+      "surface_components": [
+        "minecraft:capped_surface"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    },
+    {
+      "file": "stone_beach.biome.json",
+      "identifier": "stone_beach",
+      "sha256": "6cb6b65a45454889a017d7e298d59ba21d5f29c102863edc62d0992d2685b798",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.2,
+      "temperature_bits": "3e4ccccd"
+    },
+    {
+      "file": "stony_peaks.biome.json",
+      "identifier": "stony_peaks",
+      "sha256": "de7b1e57cccebf6927ccecef2a055a217bd55fddf00f18132753b6d5e9c29eec",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 1.0,
+      "temperature_bits": "3f800000"
+    },
+    {
+      "file": "sunflower_plains.biome.json",
+      "identifier": "sunflower_plains",
+      "sha256": "05667ac205ecb9f365b6d45a06bb55298d72263b2b1f0a5c53887f223930484b",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.8,
+      "temperature_bits": "3f4ccccd"
+    },
+    {
+      "file": "swampland.biome.json",
+      "identifier": "swampland",
+      "sha256": "05ca7ac0e03ad01888ee5a9b5a616fb9a779677c3fcdbceaaf362bf131069e90",
+      "surface_components": [
+        "minecraft:swamp_surface"
+      ],
+      "temperature": 0.8,
+      "temperature_bits": "3f4ccccd"
+    },
+    {
+      "file": "swampland_mutated.biome.json",
+      "identifier": "swampland_mutated",
+      "sha256": "384746a6f4e9f4dcfd3434037717e6b2bb45d82b70c7b65e967d97723c98cea3",
+      "surface_components": [
+        "minecraft:swamp_surface"
+      ],
+      "temperature": 0.8,
+      "temperature_bits": "3f4ccccd"
+    },
+    {
+      "file": "taiga.biome.json",
+      "identifier": "taiga",
+      "sha256": "490b688bc51cd143d11917e3f9ab30606ab5116e3d6fbf82f1cb8cb0ecedb146",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.25,
+      "temperature_bits": "3e800000"
+    },
+    {
+      "file": "taiga_hills.biome.json",
+      "identifier": "taiga_hills",
+      "sha256": "cd4388744092185fa7b4d8d298faf376054b9fe4206a1aed652c989e91b395bc",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.25,
+      "temperature_bits": "3e800000"
+    },
+    {
+      "file": "taiga_mutated.biome.json",
+      "identifier": "taiga_mutated",
+      "sha256": "646c193730b33a3854bc41b18abda759e8317d07b4b85ce153f291c6305bef02",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.25,
+      "temperature_bits": "3e800000"
+    },
+    {
+      "file": "the_end.biome.json",
+      "identifier": "the_end",
+      "sha256": "ca5aaabc26b5e6387cbfe760c4d255007ac70108a12b31a172a1a561f6cb4a4a",
+      "surface_components": [
+        "minecraft:the_end_surface"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "warm_ocean.biome.json",
+      "identifier": "warm_ocean",
+      "sha256": "f2997ffbc6d06b32976ba3f009a881cf54624ee0660893e6b3fe661ed6303d8d",
+      "surface_components": [
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 0.5,
+      "temperature_bits": "3f000000"
+    },
+    {
+      "file": "warped_forest.biome.json",
+      "identifier": "warped_forest",
+      "sha256": "0c2a9b6779344d4a23c1aae665d451c1a95ed9a5ee7376833cd1fa414f9c6557",
+      "surface_components": [
+        "minecraft:surface_material_adjustments",
+        "minecraft:surface_parameters"
+      ],
+      "temperature": 2.0,
+      "temperature_bits": "40000000"
+    }
+  ],
+  "explicit_temperature_count": 84,
+  "limits": "Asset facts only; native application, overrides, and frozen modifier unresolved."
+}

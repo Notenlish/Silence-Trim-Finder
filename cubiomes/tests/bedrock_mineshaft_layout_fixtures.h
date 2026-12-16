@@ -1,0 +1,14 @@
+/* External reference 294c72ab0392dd818a91d293dbd5774d4874d64b. */
+/* Reference-guided pieces with native normal height correction; NOT game observations. */
+static const MineLayoutFixture mineLayoutFixtures[] = {
+    {0U,0,0,0,91,-14,UINT64_C(0x4d8cb752ecafde2d),3764561351U},
+    {1U,0,0,0,83,-92,UINT64_C(0xf5713c405d8716d1),3834927785U},
+    {2U,0,0,0,160,-18,UINT64_C(0x1ee69796c6b4be75),1718607713U},
+    {3U,0,0,0,89,-63,UINT64_C(0xe8fde8d67b4d9b8f),3074834516U},
+    {4U,0,0,0,101,-44,UINT64_C(0xdfcc321f8d7923ff),247927419U},
+    {5U,0,0,0,161,-61,UINT64_C(0xdd72ddb72124a75f),3388492530U},
+    {42U,0,0,0,92,-81,UINT64_C(0xed6c1dd95bcca00a),2641435935U},
+    {4294967295U,0,-16000000,16000000,138,-87,UINT64_C(0xd69b86699d9a29fe),1989965801U},
+    {42U,623,0,0,92,-69,UINT64_C(0xe568f63e9aa4006),4209207841U},
+    {2789127941U,3,-2494,1474,113,-61,UINT64_C(0x590d6038cd686550),2765489626U},
+};

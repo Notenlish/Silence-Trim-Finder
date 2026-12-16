@@ -16,6 +16,16 @@ import InputSelect from "./InputSelect.astro";
   />
   <InputSelect
     classStyles="col-span-2"
+    text="Edition"
+    name="edition"
+    id="edition"
+    options={[
+      { text: "Java Edition", value: "java" },
+      { text: "Bedrock Edition", value: "bedrock" },
+    ]}
+  />
+  <InputSelect
+    classStyles="col-span-3"
     text="Version"
     name="version"
     id="version"
@@ -27,6 +37,16 @@ import InputSelect from "./InputSelect.astro";
       { text: "1.21.6", value: "1.21.6" },
       { text: "1.21.1", value: "1.21.1" },
       { text: "1.20", value: "1.20" },
+    ]}
+  />
+  <InputSelect
+    classStyles="col-span-3"
+    text="World Type"
+    name="worldType"
+    id="worldType"
+    options={[
+      { text: "Default", value: "default" },
+      { text: "Large Biomes", value: "large-biomes" },
     ]}
   />
   <Input
@@ -71,18 +91,11 @@ import InputSelect from "./InputSelect.astro";
     value={5000}
     maxAbsRange={50_000}
   />
-  <InputSelect
-    classStyles="col-span-6"
-    text="World Type"
-    name="worldType"
-    id="worldType"
-    options={[
-      { text: "Default", value: "default" },
-      { text: "Large Biomes", value: "large-biomes" },
-    ]}
-  />
   <FormButton classStyles="col-span-6" text="FIND SILENCE TRIMS" />
-  <p class="text-center w-full col-span-6 text-sm text-gray-600">
+  <p
+    id="accuracyNote"
+    class="text-center w-full col-span-6 text-sm text-gray-600 dark:text-gray-400"
+  >
     Please keep in mind this tool is not 100% accurate
   </p>
 </form>

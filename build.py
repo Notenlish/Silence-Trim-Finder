@@ -29,7 +29,9 @@ WASM_EXPORTS = ",".join(
     [
         "_find_silence_trims",
         "_find_silence_trims_with_biomes",
+        "_find_silence_trims_bedrock",
         "_find_ward_trims",
+        "_find_ward_trims_bedrock",
         "_searchAncientCityForTrims",
         "_malloc",
         "_free",

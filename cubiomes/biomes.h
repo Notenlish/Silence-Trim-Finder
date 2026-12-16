@@ -1,7 +1,7 @@
 #ifndef BIOMES_H_
 #define BIOMES_H_
 
-/* Minecraft versions */
+/* Minecraft Java Edition versions. Values and ordering are kept for legacy APIs. */
 enum MCVersion
 {   // MC_1_X refers to the latest patch of the respective 1.X release.
     // NOTE: Development effort focuses on just the newest patch for each major
@@ -45,6 +45,36 @@ enum MCVersion
     MC_26_3,
     MC_NEWEST = MC_26_3,
 };
+
+enum MCEdition
+{
+    MC_EDITION_UNDEF = 0,
+    MC_EDITION_JAVA,
+    MC_EDITION_BEDROCK,
+};
+
+/* Exact Bedrock releases, independent of MCVersion and its Java aliases.
+ * Recognition of a release does not imply generation support.
+ */
+enum BedrockVersion
+{
+    MCBE_UNDEF = 0,
+    MCBE_1_18_30 = 11830,
+    MCBE_1_19_0 = 11900,
+    MCBE_1_20_0 = 12000,
+    MCBE_1_21_0 = 12100,
+    MCBE_1_21_90 = 12190,
+    MCBE_1_21_130 = 121130,
+    MCBE_1_26_10 = 12610,
+    MCBE_1_26_30 = 12630,
+    MCBE_1_26_50 = 12650,
+};
+
+typedef struct WorldgenVersion
+{
+    int edition; // MCEdition
+    int release; // MCVersion for Java, BedrockVersion for Bedrock
+} WorldgenVersion;
 
 enum Dimension
 {

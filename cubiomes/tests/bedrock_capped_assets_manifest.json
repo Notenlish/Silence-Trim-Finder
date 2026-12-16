@@ -1,0 +1,75 @@
+{
+  "biomes": [
+    {
+      "biome": "basalt_deltas",
+      "component": {
+        "ceiling_materials": [
+          {
+            "name": "minecraft:basalt",
+            "states": {}
+          }
+        ],
+        "floor_materials": [
+          {
+            "name": "minecraft:basalt",
+            "states": {}
+          },
+          {
+            "name": "minecraft:blackstone",
+            "states": {}
+          }
+        ],
+        "foundation_material": {
+          "name": "minecraft:netherrack",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:lava",
+          "states": {}
+        }
+      },
+      "sha256": "3faa017d844431778e55d72ba87de045275db656ec3c33de7fb863615e34e103",
+      "source": "basalt_deltas.biome.json"
+    },
+    {
+      "biome": "soulsand_valley",
+      "component": {
+        "beach_material": {
+          "name": "minecraft:gravel",
+          "states": {}
+        },
+        "ceiling_materials": [
+          {
+            "name": "minecraft:soul_sand",
+            "states": {}
+          },
+          {
+            "name": "minecraft:soul_soil",
+            "states": {}
+          }
+        ],
+        "floor_materials": [
+          {
+            "name": "minecraft:soul_sand",
+            "states": {}
+          },
+          {
+            "name": "minecraft:soul_soil",
+            "states": {}
+          }
+        ],
+        "foundation_material": {
+          "name": "minecraft:netherrack",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:lava",
+          "states": {}
+        }
+      },
+      "sha256": "ee1b774c308f4b3c1936cdd90f6bc040c540102e05d47a7c9fd615908dc73951",
+      "source": "soulsand_valley.biome.json"
+    }
+  ],
+  "order": "asset array order; runtime order audited separately"
+}

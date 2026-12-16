@@ -1,0 +1,552 @@
+{
+  "world_seed": "1",
+  "population_chunk": [
+    -158,
+    89
+  ],
+  "reference": {
+    "reference_commit": "294c72ab0392dd818a91d293dbd5774d4874d64b",
+    "limitation": "Reference candidates, normal mineshafts only, finite 33x33 start search",
+    "pieces": [
+      {
+        "start_chunk": [
+          -156,
+          92
+        ],
+        "layout_index": 96,
+        "name": "MineshaftCorridor",
+        "rotation": 3,
+        "bounds": [
+          -2526,
+          34,
+          1434,
+          -2507,
+          36,
+          1436
+        ]
+      },
+      {
+        "start_chunk": [
+          -156,
+          92
+        ],
+        "layout_index": 98,
+        "name": "MineshaftCrossing",
+        "rotation": 0,
+        "bounds": [
+          -2520,
+          34,
+          1437,
+          -2516,
+          36,
+          1441
+        ]
+      }
+    ]
+  },
+  "source_record": {
+    "key": "62ffffff590000002fff",
+    "sequence": 103643,
+    "value_sha256": "9e016cdd5ec019f747e8041f5605b28d7662593a9b5c6978a218646812266b2f"
+  },
+  "observed_blocks": [
+    {
+      "pos": [
+        -2526,
+        -8,
+        1435
+      ],
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 1
+      }
+    },
+    {
+      "pos": [
+        -2525,
+        -8,
+        1435
+      ],
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 1
+      }
+    },
+    {
+      "pos": [
+        -2525,
+        -6,
+        1434
+      ],
+      "name": "minecraft:web",
+      "states": {}
+    },
+    {
+      "pos": [
+        -2524,
+        -8,
+        1434
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2524,
+        -8,
+        1436
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2524,
+        -7,
+        1434
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2524,
+        -7,
+        1436
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2523,
+        -8,
+        1435
+      ],
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 1
+      }
+    },
+    {
+      "pos": [
+        -2520,
+        -6,
+        1436
+      ],
+      "name": "minecraft:web",
+      "states": {}
+    },
+    {
+      "pos": [
+        -2519,
+        -8,
+        1434
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2519,
+        -8,
+        1436
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2519,
+        -7,
+        1434
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2519,
+        -7,
+        1436
+      ],
+      "name": "minecraft:fence",
+      "states": {
+        "wood_type": "oak"
+      }
+    },
+    {
+      "pos": [
+        -2518,
+        -8,
+        1435
+      ],
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 1
+      }
+    },
+    {
+      "pos": [
+        -2516,
+        -8,
+        1435
+      ],
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 1
+      }
+    },
+    {
+      "pos": [
+        -2515,
+        -8,
+        1435
+      ],
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 1
+      }
+    }
+  ],
+  "inferred_corridor_floor_y": -8,
+  "reference_corridor_floor_y": 34,
+  "limitation": "Reference-guided construction/layout. Native height rule explains -42. All four saved roof rows derive support eligibility; saved height maps support all web checks given loaded chunks. Population replay still assumes placement-time chunk availability, stable height maps and the reference piece order; not a universal world-to-chest API.",
+  "height_audit": {
+    "aggregate_height": 19,
+    "height_raw_word": 4018020027,
+    "reference_aggregate_top": 41,
+    "native_aggregate_top": -1,
+    "derived_correction": -42,
+    "provenance": "Pinned external reference final MT word, native constructor height rule; reference-guided construction, not native layout proof."
+  },
+  "placement_checks": {
+    "provenance": "Final saved blocks and height-map records from the immutable seed1 snapshot. First roof is in adjacent chunk (-157,89); record checksums/sequences retained. Placement-time chunk availability and height-map timing still need independent derivation.",
+    "roof_rows": [
+      {
+        "x": -2509,
+        "source_record": {
+          "key": "63ffffff590000002fff",
+          "sequence": 101919,
+          "value_sha256": "0c1e1399ed3b939f35393700cc2a66e07ce8477fbb6228b97c04c9d4715529f1"
+        },
+        "blocks": [
+          {
+            "pos": [
+              -2509,
+              -5,
+              1434
+            ],
+            "name": "minecraft:air",
+            "states": {}
+          },
+          {
+            "pos": [
+              -2509,
+              -5,
+              1435
+            ],
+            "name": "minecraft:stonebrick",
+            "states": {
+              "stone_brick_type": "mossy"
+            }
+          },
+          {
+            "pos": [
+              -2509,
+              -5,
+              1436
+            ],
+            "name": "minecraft:monster_egg",
+            "states": {
+              "monster_egg_stone_type": "stone_brick"
+            }
+          }
+        ]
+      },
+      {
+        "x": -2514,
+        "blocks": [
+          {
+            "pos": [
+              -2514,
+              -5,
+              1434
+            ],
+            "name": "minecraft:air"
+          },
+          {
+            "pos": [
+              -2514,
+              -5,
+              1435
+            ],
+            "name": "minecraft:air"
+          },
+          {
+            "pos": [
+              -2514,
+              -5,
+              1436
+            ],
+            "name": "minecraft:air"
+          }
+        ]
+      },
+      {
+        "x": -2519,
+        "blocks": [
+          {
+            "pos": [
+              -2519,
+              -5,
+              1434
+            ],
+            "name": "minecraft:deepslate"
+          },
+          {
+            "pos": [
+              -2519,
+              -5,
+              1435
+            ],
+            "name": "minecraft:deepslate"
+          },
+          {
+            "pos": [
+              -2519,
+              -5,
+              1436
+            ],
+            "name": "minecraft:deepslate"
+          }
+        ]
+      },
+      {
+        "x": -2524,
+        "blocks": [
+          {
+            "pos": [
+              -2524,
+              -5,
+              1434
+            ],
+            "name": "minecraft:deepslate"
+          },
+          {
+            "pos": [
+              -2524,
+              -5,
+              1435
+            ],
+            "name": "minecraft:deepslate"
+          },
+          {
+            "pos": [
+              -2524,
+              -5,
+              1436
+            ],
+            "name": "minecraft:deepslate"
+          }
+        ]
+      }
+    ],
+    "rail_cells": [
+      {
+        "pos": [
+          -2526,
+          -8,
+          1435
+        ],
+        "name": "minecraft:rail",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2525,
+          -8,
+          1435
+        ],
+        "name": "minecraft:rail",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2524,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2523,
+          -8,
+          1435
+        ],
+        "name": "minecraft:rail",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2522,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2521,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2520,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2519,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2518,
+          -8,
+          1435
+        ],
+        "name": "minecraft:rail",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2517,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2516,
+          -8,
+          1435
+        ],
+        "name": "minecraft:rail",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2515,
+          -8,
+          1435
+        ],
+        "name": "minecraft:rail",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2514,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      },
+      {
+        "pos": [
+          -2513,
+          -8,
+          1435
+        ],
+        "name": "minecraft:air",
+        "below": "minecraft:deepslate"
+      }
+    ],
+    "successful_web_roll_cells": [
+      {
+        "pos": [
+          -2520,
+          -6,
+          1436
+        ],
+        "name": "minecraft:web"
+      },
+      {
+        "pos": [
+          -2524,
+          -6,
+          1436
+        ],
+        "name": "minecraft:planks"
+      },
+      {
+        "pos": [
+          -2525,
+          -6,
+          1434
+        ],
+        "name": "minecraft:web"
+      }
+    ],
+    "height_maps": [
+      {
+        "chunk": [
+          -158,
+          89
+        ],
+        "key": "62ffffff590000002b",
+        "sequence": 103634,
+        "value_sha256": "3cc85f9c9aac1255d02b873bb5511aa2d841e4bbd27eb64b92fcbc61d4f5b036",
+        "height_prefix_sha256": "b693c0c08f1ccbb19b6f837caa358f881c5000eca84431c53e023194f91bfa8e",
+        "encoding": "256 little-endian int16 values, z*16+x; native tag 0x2b loads first 512 bytes directly into chunk +0xab0",
+        "uniform_value": 127,
+        "count": 256
+      },
+      {
+        "chunk": [
+          -157,
+          89
+        ],
+        "key": "63ffffff590000002b",
+        "sequence": 106034,
+        "value_sha256": "3cc85f9c9aac1255d02b873bb5511aa2d841e4bbd27eb64b92fcbc61d4f5b036",
+        "height_prefix_sha256": "b693c0c08f1ccbb19b6f837caa358f881c5000eca84431c53e023194f91bfa8e",
+        "encoding": "256 little-endian int16 values, z*16+x; native tag 0x2b loads first 512 bytes directly into chunk +0xab0",
+        "uniform_value": 127,
+        "count": 256
+      }
+    ]
+  }
+}

@@ -26,6 +26,7 @@ CmakeCXXCompilerId.cpp
 CMakeCache.txt
 Makefile2
 *.py
+!tests/bedrock_*.py
 
 build
 
@@ -37,3 +38,4 @@ ancient_city_silence_find.c
 
 minecraft-*-jar-data/*
 minecraft-*-java-code/*
+/build-zig

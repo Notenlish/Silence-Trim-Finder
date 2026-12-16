@@ -1,8 +1,8 @@
 # Silence Trim Finder
 
-This a local-only web tool for finding silence armor trim. It uses https://github.com/xpple/cubiomes spesifically the PR by https://github.com/xpple/cubiomes/pull/35 Colin-Henry, modified a bit for ancient city loot generation. 
+This a local-only web tool for finding silence armor trim. It uses cubiomes library with experimental bedrock support. 
 
-code in cubiomes directory is from https://github.com/Notenlish/cubiomes `jigsawBastionVillage` branch, modified a bit, fixed an error when compiling for emscripten(I added `#include "../carver.h" to some files in features/*.c`).
+code in cubiomes directory is from https://github.com/Notenlish/cubiomes `silence-experimental` branch.
 
 Windows and WASM builds can be produced with `build.py`:
 
@@ -26,8 +26,20 @@ locally in your browser.
 
 The WASM entry point `find_silence_trims_with_biomes(seed, centerX, centerZ,
 rangeX, rangeZ, mc, output, largeBiomes)` accepts `0` for Default and `1` for
-Large Biomes. The original `find_silence_trims` entry point keeps its default-world
-behavior. Rebuild with `python build.py --wasm` after changing the C source.
+Large Biomes. The same function also accepts Bedrock release values
+(`MCBE_1_19_0` through `MCBE_1_26_50`), in which case `largeBiomes` is ignored
+and the Bedrock ancient-city/chest-loot model is used. Bedrock searches filter
+candidate cities with the experimental Deep Dark climate estimate and model
+chest loot seeds from earlier modeled city chests in the same chunk; other
+structures can shift the population stream, so results remain estimates. The
+dedicated `find_silence_trims_bedrock` / `find_ward_trims_bedrock` entry points
+are also exported. The original `find_silence_trims` entry point keeps its
+default-world behavior. Rebuild with `python build.py --wasm` after changing the
+C source.
+
+The frontend includes an Edition selector. Bedrock releases (1.19.0, 1.20.0,
+1.21.0, 1.21.90, 1.21.130, 1.26.10, 1.26.30, 1.26.50) use the experimental
+Bedrock ancient-city model; World Type is only applied to Java Edition.
 
 this uses emscripten to compile to WASM
 

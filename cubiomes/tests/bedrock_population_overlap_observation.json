@@ -1,0 +1,213 @@
+{
+  "release": "1.18.30.4",
+  "world_seed": "1",
+  "chunk": [
+    -158,
+    89
+  ],
+  "provenance": "Existing immutable closed-world snapshot; no original world opened or modified.",
+  "coordinate_check": "Primary layer at local (7,0,5) in subchunk 3 is the independently saved supply chest.",
+  "limitation": "Saved final block counts, not structure bounding boxes, RNG draw counts or original placement order.",
+  "chests": [
+    {
+      "pos": [
+        -2513,
+        -5,
+        1436
+      ],
+      "table": "loot_tables/chests/stronghold_corridor.json",
+      "loot_seed": 554390494,
+      "seed_tag_type": "Int",
+      "item_stacks": 0,
+      "sequence": 103644,
+      "nbt_sha256": "36db4bf62c6f2e39182a00818a45b4664a90b2eeb3d9a234653263b8d48ed944"
+    },
+    {
+      "pos": [
+        -2521,
+        48,
+        1429
+      ],
+      "table": "loot_tables/chests/shipwrecksupply.json",
+      "loot_seed": 1152557260,
+      "seed_tag_type": "Int",
+      "item_stacks": 0,
+      "sequence": 103644,
+      "nbt_sha256": "b4ca86fbf93dc6f6b4b64952a6683a2a38cc2d7053018f75a18a9bada874e516"
+    }
+  ],
+  "records": [
+    {
+      "key": "62ffffff590000002f00",
+      "subchunk_y": 0,
+      "sequence": 103636,
+      "value_sha256": "106471c01e1b88606b1947e9309c5c55fd83af9c09378959ebce91b45d453c2d",
+      "primary_layer_blocks": [
+        {
+          "name": "minecraft:monster_egg",
+          "states": {
+            "monster_egg_stone_type": "stone_brick"
+          },
+          "count": 6
+        },
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "default"
+          },
+          "count": 113
+        },
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "cracked"
+          },
+          "count": 49
+        },
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "mossy"
+          },
+          "count": 77
+        },
+        {
+          "name": "minecraft:iron_bars",
+          "states": {},
+          "count": 7
+        },
+        {
+          "name": "minecraft:wooden_door",
+          "states": {
+            "direction": 0,
+            "door_hinge_bit": 0,
+            "open_bit": 0,
+            "upper_block_bit": 0
+          },
+          "count": 1
+        },
+        {
+          "name": "minecraft:wooden_door",
+          "states": {
+            "direction": 0,
+            "door_hinge_bit": 0,
+            "open_bit": 0,
+            "upper_block_bit": 1
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "key": "62ffffff590000002f01",
+      "subchunk_y": 1,
+      "sequence": 103637,
+      "value_sha256": "d5c361019b41448fc96d0aa8c6a510a3683038f3fe47808f53da02e6f71ac4b4",
+      "primary_layer_blocks": [
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "cracked"
+          },
+          "count": 7
+        },
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "default"
+          },
+          "count": 12
+        },
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "mossy"
+          },
+          "count": 8
+        },
+        {
+          "name": "minecraft:monster_egg",
+          "states": {
+            "monster_egg_stone_type": "stone_brick"
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "key": "62ffffff590000002f03",
+      "subchunk_y": 3,
+      "sequence": 103639,
+      "value_sha256": "568146689484c7dc0351f5e7ea1aec62e4cf0f62e49887d380727f5a68942d91",
+      "primary_layer_blocks": [
+        {
+          "name": "minecraft:chest",
+          "states": {
+            "facing_direction": 4
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "key": "62ffffff590000002fff",
+      "subchunk_y": -1,
+      "sequence": 103643,
+      "value_sha256": "9e016cdd5ec019f747e8041f5605b28d7662593a9b5c6978a218646812266b2f",
+      "primary_layer_blocks": [
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "mossy"
+          },
+          "count": 113
+        },
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "default"
+          },
+          "count": 179
+        },
+        {
+          "name": "minecraft:stonebrick",
+          "states": {
+            "stone_brick_type": "cracked"
+          },
+          "count": 77
+        },
+        {
+          "name": "minecraft:monster_egg",
+          "states": {
+            "monster_egg_stone_type": "stone_brick"
+          },
+          "count": 15
+        },
+        {
+          "name": "minecraft:iron_bars",
+          "states": {},
+          "count": 7
+        },
+        {
+          "name": "minecraft:chest",
+          "states": {
+            "facing_direction": 4
+          },
+          "count": 1
+        },
+        {
+          "name": "minecraft:web",
+          "states": {},
+          "count": 2
+        },
+        {
+          "name": "minecraft:rail",
+          "states": {
+            "rail_direction": 1
+          },
+          "count": 6
+        }
+      ]
+    }
+  ]
+}

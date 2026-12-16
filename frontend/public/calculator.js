@@ -1,15 +1,88 @@
 const resultsContainer = document.getElementById("resultsContainer");
 const finderForm = document.getElementById("finderForm");
 
-const MC_VERSIONS = {
-  "1.20": 25,
-  "1.21.1": 26,
-  "1.21.6": 30,
+const JAVA_VERSIONS = {
+  "26.3": 35,
+  "26.2": 34,
+  "26.1": 33,
   "1.21.11": 32,
-  26.1: 33,
-  26.2: 34,
-  26.3: 35,
+  "1.21.6": 30,
+  "1.21.1": 26,
+  "1.20": 25,
 };
+
+const BEDROCK_VERSIONS = {
+  "1.19.0": 11900,
+  "1.20.0": 12000,
+  "1.21.0": 12100,
+  "1.21.90": 12190,
+  "1.21.130": 121130,
+  "1.26.10": 12610,
+  "1.26.30": 12630,
+  "1.26.50": 12650,
+};
+
+const EDITION_VERSIONS = {
+  java: JAVA_VERSIONS,
+  bedrock: BEDROCK_VERSIONS,
+};
+
+const editionSelect = document.getElementById("edition");
+const versionSelect = document.getElementById("version");
+const worldTypeSelect = document.getElementById("worldType");
+const accuracyNote = document.getElementById("accuracyNote");
+const resultsMessage = document.getElementById("resultsMessage");
+
+let showingVersionNotice = false;
+const showResultsMessage = (text) => {
+  resultsMessage.textContent = text;
+  resultsMessage.classList.toggle("hidden", !text);
+};
+
+const isBedrock119 = () => {
+  return editionSelect.value === "bedrock" && versionSelect.value === "1.19.0";
+};
+
+const updateVersionMessage = () => {
+  if (isBedrock119()) {
+    showResultsMessage("This version does not have silence trims");
+    showingVersionNotice = true;
+    resultsContainer.innerHTML = "";
+  } else if (showingVersionNotice) {
+    showResultsMessage("");
+    showingVersionNotice = false;
+  }
+};
+
+const updateEditionUi = () => {
+  const edition = editionSelect.value;
+  const versions = EDITION_VERSIONS[edition] || JAVA_VERSIONS;
+  versionSelect.innerHTML = "";
+  for (const version of Object.keys(versions)) {
+    const option = document.createElement("option");
+    option.textContent = version;
+    option.value = version;
+    versionSelect.appendChild(option);
+  }
+
+  const isBedrock = edition === "bedrock";
+  const versionGroup = versionSelect.parentElement;
+  const worldTypeGroup = worldTypeSelect.parentElement;
+  worldTypeSelect.disabled = isBedrock;
+  worldTypeGroup.style.display = isBedrock ? "none" : "";
+  versionGroup.classList.toggle("col-span-3", !isBedrock);
+  versionGroup.classList.toggle("col-span-6", isBedrock);
+  if (accuracyNote) {
+    accuracyNote.textContent = isBedrock
+      ? "Bedrock support is experimental. Please keep in mind this tool is not 100% accurate."
+      : "Please keep in mind this tool is not 100% accurate";
+  }
+  updateVersionMessage();
+};
+
+editionSelect.addEventListener("change", updateEditionUi);
+versionSelect.addEventListener("change", updateVersionMessage);
+updateEditionUi();
 
 const CHEST_STRUCT_SIZE = 8 * 3;
 const MAX_CHESTS = 500; // change this in the c source code too.
@@ -25,6 +98,7 @@ let centerZ = null;
 let rangeX = null;
 let rangeZ = null;
 let version = null;
+let edition = "java";
 let largeBiomes = false;
 
 let positions = [];
@@ -49,12 +123,12 @@ const calculatePositions = () => {
     centerZ,
     rangeX,
     rangeZ,
-    MC_VERSIONS[version],
+    EDITION_VERSIONS[edition][version],
     bufferPtr,
     Number(largeBiomes),
   );
   console.log(
-    `results for seed ${seed} version ${version} is ${matches} matches`,
+    `results for seed ${seed} ${edition} version ${version} is ${matches} matches`,
   );
   // chest position x y and z are all int64
   const heap64 = Module.HEAP64;
@@ -92,14 +166,27 @@ finderForm.addEventListener("submit", (event) => {
   centerZ = d["centerZ"];
   rangeX = d["rangeX"];
   rangeZ = d["rangeZ"];
+  edition = d["edition"] || "java";
   version = d["version"];
-  largeBiomes = d["worldType"] === "large-biomes";
+  largeBiomes =
+    edition === "java" && d["worldType"] === "large-biomes";
 
-  if (MC_VERSIONS[version] === undefined) {
-    console.error(`Unsupported Minecraft version: ${version}`);
+  if (
+    EDITION_VERSIONS[edition] === undefined ||
+    EDITION_VERSIONS[edition][version] === undefined
+  ) {
+    console.error(`Unsupported Minecraft version: ${edition} ${version}`);
     return;
   }
 
+  if (edition === "bedrock" && version === "1.19.0") {
+    resultsContainer.innerHTML = "";
+    showResultsMessage("This version does not have silence trims");
+    showingVersionNotice = true;
+    return;
+  }
+
+  showingVersionNotice = false;
   calculatePositions();
 
   console.log(positions);
@@ -126,6 +213,11 @@ finderForm.addEventListener("submit", (event) => {
     '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16"><path d="M0 0h16v16H0z" fill="none" /><polyline fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" points="2.75 8.75 6.25 12.25 13.25 4.75" /></svg>';
 
   resultsContainer.innerHTML = "";
+  showResultsMessage(
+    positions.length === 0
+      ? "Couldnt find any chests, consider increasing the range"
+      : "",
+  );
 
   for (let i = 0; i < positions.length; i++) {
     const p = positions[i];

@@ -1,0 +1,14 @@
+/* External reference 294c72ab0392dd818a91d293dbd5774d4874d64b. */
+/* Reference-guided stronghold pieces with native height; NOT game observations. */
+static const StrongLayoutFixture strongLayoutFixtures[] = {
+    {0U,0,0,0,181,-96,148,UINT64_C(0x3f758daafbaaa848),2866505739U},
+    {1U,0,0,0,250,-49,36,UINT64_C(0xd47f13ce529323ef),995395021U},
+    {2U,0,0,0,138,-86,33,UINT64_C(0x76218aa2fd8929bc),2222348197U},
+    {3U,0,0,0,137,-19,36,UINT64_C(0xfd8dae2bf3a66b3a),990351627U},
+    {4U,0,0,0,165,-86,39,UINT64_C(0xf14e5a05d385612e),2210420788U},
+    {5U,0,0,0,185,-61,24,UINT64_C(0xfe21bd4bc0ca526d),3650636435U},
+    {42U,0,0,0,174,-33,80,UINT64_C(0x12a2dd2c59ac567f),1179921109U},
+    {4294967295U,0,-16000000,16000000,278,-65,18,UINT64_C(0x5f5fddbfa99fe78),1109151280U},
+    {42U,623,0,0,180,-80,91,UINT64_C(0xb8af12062e013ba1),2170042429U},
+    {1870958366U,1,-2526,1362,122,-49,20,UINT64_C(0xbbd281b453ade7fc),3263417344U},
+};

@@ -78,7 +78,7 @@ static Spline* createErosionFactorSpline(SplineStack *ss, float value, int highe
     return sp4;
 }
 
-static Spline* createFactorSpline(SplineStack *ss) {
+Spline* createTerrainFactorSpline(SplineStack *ss) {
     Spline *sp = &ss->stack[ss->len++];
     sp->typ = SP_CONTINENTALNESS;
     addSplineVal(sp, -0.19F, createFixSpline(ss, 3.95F), 0.0F);
@@ -152,7 +152,7 @@ int setupTerrainNoise(TerrainNoise *params, int mc, int flags) {
     }
 
     setupGenerator(&params->g, mc, flags);
-    params->factorSpline = createFactorSpline(&params->ss);
+    params->factorSpline = createTerrainFactorSpline(&params->ss);
     params->jaggednessSpline = createJaggednessSpline(&params->ss);
 
     return 1;

@@ -1,0 +1,64 @@
+{
+  "biomes": [
+    {
+      "biome": "frozen_peaks",
+      "directions": {
+        "east_slopes": true,
+        "north_slopes": true,
+        "south_slopes": false,
+        "west_slopes": false
+      },
+      "material": {
+        "name": "minecraft:packed_ice",
+        "states": {}
+      },
+      "sha256": "a69b7d67b21b6842f908b444c2328aa77c065e3b607f709329ec67a2e68e952f",
+      "source": "frozen_peaks.biome.json"
+    },
+    {
+      "biome": "jagged_peaks",
+      "directions": {
+        "east_slopes": true,
+        "north_slopes": true,
+        "south_slopes": false,
+        "west_slopes": false
+      },
+      "material": {
+        "name": "minecraft:stone",
+        "states": {}
+      },
+      "sha256": "da3d5ce91ad286b4b3b716b174536d0377776b49f12afe51c4586b0e45b7e767",
+      "source": "jagged_peaks.biome.json"
+    },
+    {
+      "biome": "snowy_slopes",
+      "directions": {
+        "east_slopes": true,
+        "north_slopes": true,
+        "south_slopes": false,
+        "west_slopes": false
+      },
+      "material": {
+        "name": "minecraft:stone",
+        "states": {}
+      },
+      "sha256": "3ae4f07e00c0537fbbcfc7f7c5e6e665ceadc8c2d3be7ca32267581c2885ab53",
+      "source": "snowy_slopes.biome.json"
+    },
+    {
+      "biome": "stony_peaks",
+      "directions": {
+        "east_slopes": true,
+        "north_slopes": true,
+        "south_slopes": false,
+        "west_slopes": false
+      },
+      "material": {
+        "name": "minecraft:stone",
+        "states": {}
+      },
+      "sha256": "de7b1e57cccebf6927ccecef2a055a217bd55fddf00f18132753b6d5e9c29eec",
+      "source": "stony_peaks.biome.json"
+    }
+  ]
+}

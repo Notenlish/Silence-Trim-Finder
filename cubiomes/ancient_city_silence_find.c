@@ -4,6 +4,9 @@
 #include "loot/items.h"
 #include "loot/loot_table_context.h"
 #include "loot/loot_tables.h"
+#include "bedrock_ancient_city.h"
+#include "bedrock_loot.h"
+#include "bedrock_rng.h"
 
 #include <inttypes.h>
 #include <stdint.h>
@@ -62,6 +65,146 @@ static int generated_loot_has_item(enum Item target, LootTableContext *ctx) {
     }
   }
   return 0;
+}
+
+static int isBedrockAncientCityRelease(int release) {
+  return release == MCBE_1_19_0 || release == MCBE_1_20_0 ||
+         release == MCBE_1_21_0 || release == MCBE_1_21_90 ||
+         release == MCBE_1_21_130 || release == MCBE_1_26_10 ||
+         release == MCBE_1_26_30 || release == MCBE_1_26_50;
+}
+
+static int isBedrockRelease(int release) {
+  return release == MCBE_1_18_30 || isBedrockAncientCityRelease(release);
+}
+
+static const char *bedrockTrimItemName(enum Item item) {
+  switch (item) {
+  case ITEM_SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE:
+    return "minecraft:silence_armor_trim_smithing_template";
+  case ITEM_WARD_ARMOR_TRIM_SMITHING_TEMPLATE:
+    return "minecraft:ward_armor_trim_smithing_template";
+  default:
+    return NULL;
+  }
+}
+
+static int bedrockLootHasItem(int release, uint32_t lootSeed,
+                              const char *itemName) {
+  BedrockRandom rng;
+  BedrockAncientCityPartialLootResult loot;
+  memset(&loot, 0, sizeof(loot));
+  bedrockSetSeed(&rng, lootSeed);
+  if (generateBedrockAncientCityPartialLootModel(
+          release, BEDROCK_ANCIENT_CITY_CHEST, &rng, &loot) != BEDROCK_OK)
+    return 0;
+  for (size_t i = 0; i < loot.raw.stackCount; i++) {
+    const char *item = loot.raw.stacks[i].item;
+    if (item && strcmp(item, itemName) == 0)
+      return 1;
+  }
+  return 0;
+}
+
+/*
+ * Experimental Bedrock ancient-city search.
+ *
+ * Candidate cities are filtered with the experimental Deep Dark climate
+ * estimate because ancient cities generate in the Deep Dark. Chest loot seeds
+ * are modeled from the chunk population stream using the modeled count of
+ * earlier city chests in the same chunk. Other structures (e.g. mineshafts)
+ * can consume additional draws before a chest, so this remains an estimate
+ * rather than a guarantee.
+ */
+static int searchBedrockAncientCityForTrims(
+    uint64_t seed, int release, int centerBlockX, int centerBlockZ, int rangeX,
+    int rangeZ, enum Item item, struct chest_position *chest_positions) {
+  if (!isBedrockAncientCityRelease(release))
+    return 0;
+  const char *targetItem = bedrockTrimItemName(item);
+  if (!targetItem || rangeX < 0 || rangeZ < 0)
+    return 0;
+
+  int64_t minBlockX64 = (int64_t)centerBlockX - rangeX;
+  int64_t maxBlockX64 = (int64_t)centerBlockX + rangeX;
+  int64_t minBlockZ64 = (int64_t)centerBlockZ - rangeZ;
+  int64_t maxBlockZ64 = (int64_t)centerBlockZ + rangeZ;
+  if (minBlockX64 < -30000000 || maxBlockX64 > 30000000 ||
+      minBlockZ64 < -30000000 || maxBlockZ64 > 30000000)
+    return 0;
+  const int minBlockX = (int)minBlockX64;
+  const int maxBlockX = (int)maxBlockX64;
+  const int minBlockZ = (int)minBlockZ64;
+  const int maxBlockZ = (int)maxBlockZ64;
+
+  BedrockStructureConfig config;
+  if (getBedrockStructureConfig(release, Ancient_City, &config) != BEDROCK_OK)
+    return 0;
+  const int regionBlockSize = config.spacing * 16;
+  const int minRegX = floor_div(minBlockX, regionBlockSize);
+  const int maxRegX = floor_div(maxBlockX, regionBlockSize);
+  const int minRegZ = floor_div(minBlockZ, regionBlockSize);
+  const int maxRegZ = floor_div(maxBlockZ, regionBlockSize);
+
+  BedrockAncientCityClimateModel climate;
+  if (initBedrockAncientCityClimateModel(release, &climate, seed) !=
+      BEDROCK_OK)
+    return 0;
+
+  int matches = 0;
+  for (int regZ = minRegZ; regZ <= maxRegZ; regZ++) {
+    for (int regX = minRegX; regX <= maxRegX; regX++) {
+      BedrockAncientCityStart start;
+      if (getBedrockAncientCityStartModel(release, seed, regX, regZ, &start) !=
+          BEDROCK_OK)
+        continue;
+      if (start.candidate.x < minBlockX || start.candidate.x > maxBlockX ||
+          start.candidate.z < minBlockZ || start.candidate.z > maxBlockZ)
+        continue;
+
+      BedrockAncientCityCandidateEstimate estimate;
+      memset(&estimate, 0, sizeof(estimate));
+      if (estimateBedrockAncientCityCandidateBiomeModel(
+              &climate, regX, regZ, &estimate) != BEDROCK_OK)
+        continue;
+      if (estimate.deepDark != 1)
+        continue;
+
+      BedrockAncientCityChestPrediction chests[512 * 3];
+      size_t chestCount = 0;
+      if (getBedrockAncientCityChestsModel(release, seed, regX, regZ, chests,
+                                           sizeof(chests) / sizeof(*chests),
+                                           &chestCount) != BEDROCK_OK)
+        continue;
+
+      for (size_t i = 0; i < chestCount; i++) {
+        if (chests[i].lootType != BEDROCK_ANCIENT_CITY_CHEST)
+          continue;
+        int chunkX = floor_div(chests[i].pos.x, 16);
+        int chunkZ = floor_div(chests[i].pos.z, 16);
+        uint32_t lootSeed = 0;
+        if (getBedrockAncientCityChestSeedModel(
+                release, seed, chunkX, chunkZ, chests[i].earlierCityChests,
+                &lootSeed) != BEDROCK_OK)
+          continue;
+        /* Zero is the native entropy sentinel rather than a deterministic
+         * saved loot seed, so the loot cannot be reproduced for this case. */
+        if (lootSeed == 0)
+          continue;
+        if (!bedrockLootHasItem(release, lootSeed, targetItem))
+          continue;
+        if (matches < MAX_CHESTS) {
+          if (chest_positions) {
+            chest_positions[matches].x = chests[i].pos.x;
+            chest_positions[matches].y = chests[i].pos.y;
+            chest_positions[matches].z = chests[i].pos.z;
+          }
+          matches++;
+        }
+      }
+    }
+  }
+  return matches;
 }
 
 /*
@@ -183,15 +326,39 @@ int searchAncientCityForTrims(uint64_t seed, int mc, int centerBlockX,
                               int centerBlockZ, int rangeX, int rangeZ,
                               enum Item item,
                               struct chest_position *chest_positions) {
+  if (isBedrockRelease(mc))
+    return searchBedrockAncientCityForTrims(
+        seed, mc, centerBlockX, centerBlockZ, rangeX, rangeZ, item,
+        chest_positions);
   return searchAncientCityForTrimsWithBiomes(
       seed, mc, centerBlockX, centerBlockZ, rangeX, rangeZ, item,
       chest_positions, 0);
+}
+
+int find_silence_trims_bedrock(uint64_t seed, int release, int centerX,
+                               int centerZ, int rangeX, int rangeZ,
+                               struct chest_position *output) {
+  return searchBedrockAncientCityForTrims(
+      seed, release, centerX, centerZ, rangeX, rangeZ,
+      ITEM_SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE, output);
+}
+
+int find_ward_trims_bedrock(uint64_t seed, int release, int centerX,
+                            int centerZ, int rangeX, int rangeZ,
+                            struct chest_position *output) {
+  return searchBedrockAncientCityForTrims(
+      seed, release, centerX, centerZ, rangeX, rangeZ,
+      ITEM_WARD_ARMOR_TRIM_SMITHING_TEMPLATE, output);
 }
 
 int find_silence_trims_with_biomes(uint64_t seed, int centerX, int centerZ,
                                   int rangeX, int rangeZ, int mc,
                                   struct chest_position *output,
                                   int largeBiomes) {
+  if (isBedrockRelease(mc))
+    return searchBedrockAncientCityForTrims(
+        seed, mc, centerX, centerZ, rangeX, rangeZ,
+        ITEM_SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE, output);
   return searchAncientCityForTrimsWithBiomes(
       seed, mc, centerX, centerZ, rangeX, rangeZ,
       ITEM_SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE, output, largeBiomes);

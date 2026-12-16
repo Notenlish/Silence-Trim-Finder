@@ -18,6 +18,361 @@ Below is a list of all the major additions:
 - Terrain generation (1.18+).
 - Various bug fixes.
 
+## Edition and release selection
+
+The existing APIs, including `setupGenerator()` and `MCVersion`, select Java
+Edition. An additive API accepts an explicit edition and release:
+
+```C
+WorldgenVersion version = {MC_EDITION_JAVA, MC_1_18_2};
+Generator g;
+int status = setupGeneratorForVersion(&g, version, 0);
+if (status == GENERATOR_OK)
+    applySeed(&g, DIM_OVERWORLD, 262);
+```
+
+Bedrock releases have separate identifiers. Selecting
+`{MC_EDITION_BEDROCK, MCBE_1_18_30}` currently returns
+`GENERATOR_UNSUPPORTED`: this API takes the Java `Generator` type. Use the
+separate `BedrockGenerator` API below for Bedrock biomes. Unknown editions/releases
+and a null generator return
+`GENERATOR_INVALID_ARGUMENT`. A failed setup leaves the generator unchanged;
+check the status before using it. `MC_1_18` remains a Java alias for
+`MC_1_18_2`.
+
+Bedrock 1.19.0, 1.20.0, 1.21.0, 1.21.90, 1.21.130, 1.26.10, 1.26.30 and
+1.26.50 support is
+experimental and limited to ancient cities and their loot. `getBedrockStructureCandidate()` gives a regional
+candidate; `getBedrockAncientCityStartModel()`,
+`getBedrockAncientCityPiecesModel()` and
+`getBedrockAncientCityChestsModel()` model the start, layout and chest
+positions. The layout adapts the [cubiomes-bedrock reference](https://github.com/FragrantResult186/cubiomes-bedrock)
+with native-audited release pools: 1.19.0.5 uses 19 main structures entries
+with camps separate, while 1.20.0.1, 1.21.0.3, 1.21.90.3, 1.21.130.4,
+1.26.10.4, 1.26.30.5 and 1.26.50.4 keep the three camps in the 22-entry main
+pool. Observed chest positions agree in four full
+1.19 seed-1 cities, two saved chests of a fifth, all 15 saved 1.20 seed-1
+chests and all 16 saved 1.21.0.3 seed-1 chests, each including the opened
+silence-trim chest at `(-1741,-44,-1928)`. In a seed-6754 1.21.90.3 world, the
+opened silence-trim chest at `(10460,-47,2937)` and seven other saved chests
+match the modeled city. In a seed-89 1.21.130.4 world, the opened silence chest
+at saved coordinate `(-5936,-44,-2394)` and four saved chest seeds match the
+modeled city layout. In a seed-45 1.26.10.4 world, the opened silence chest at
+`(-4790,-49,-7262)` and ten other saved chest positions match the modeled city.
+In a seed-98 1.26.30.5 world, 18 saved/opened chest positions match the modeled
+city layout in region `(11,9)`. In a seed-14 1.26.50.4 world, 22 saved/opened
+chest positions match the modeled city layout in region `(-13,4)`.
+Broader seed, terrain and biome parity remain unverified. A candidate or modeled chest is not a guarantee of generation.
+
+`checkBedrockAncientCityBiomeBlockModel()` accepts a caller-provided 1.19 biome
+source. `BedrockAncientCityClimateModel` and
+`estimateBedrockAncientCityCandidateBiomeModel()` provide an experimental
+alternative using a partial native climate certificate and a 1.18-derived
+fallback. The estimate assumes default settings and no cache or blending
+override; it is not a reliable city viability check. `bedrock_noise.h` documents
+the underlying climate, lattice and certificate functions.
+
+`bedrock_loot.h` exposes the 1.19, 1.20, 1.21.0, 1.21.90, 1.21.130, 1.26.10,
+1.26.30 and 1.26.50 ancient-city and ice-box loot tables (1.21.130 uses the
+same override as 1.21.90; 1.26.30 and 1.26.50 use the 1.26.10 table). 1.26.10,
+1.26.30 and 1.26.50 remove `name_tag`, leaving 27 pool-0 entries with total
+weight 84 and shifting the special-function entry indices by one. 1.26.30+
+consumes the pool rolls range draw before the default zero `bonus_rolls` float
+draw; earlier releases consume the float first. 1.20+ share a one-roll trim pool (weight 75 empty, 4 ward,
+1 silence smithing template). 1.21.90 changes the old saddle roll to 1-5
+leather and the fixed potion data function to draw-free `set_potion`
+(`strong_regeneration`, still saved as damage 30). 1.21+ consumes the
+available-slot shuffle and finalized-item shuffle from the continuing main
+loot RNG (slot shuffle before splitting, item shuffle after), while earlier
+releases reseed each shuffle from the loot seed.
+`generateBedrockAncientCityLootModel()`
+uses an explicitly positioned RNG; `generateBedrockAncientCityInventoryModel()`
+models an empty chest from an explicit saved loot seed. Both handle the
+observed ice-box stew effects, potions, Swift Sneak and the 1.20 trim pool.
+The partial inventory model continues past leggings, diamond hoes and
+random-enchant books, marking their actual enchantments and possible book
+conversion unresolved because the game uses a separate non-deterministic TLS
+RNG state. The opened 1.20 silence-trim chest matches all 23 occupied slots
+from its inferred first chunk-population draw; the opened 1.21 silence-trim
+chest matches all 15 occupied slots from its first chunk-population draw, and
+a second opened 1.21 chest matches all 15 of its slots too. The 1.21.90
+silence chest matches all 9 occupied slots using its also-saved seed
+`1922664298`, and a leather/potion chest matches all 10 of its slots. The
+1.21.130 silence chest at `(-5936,-44,-2394)` matches all 7 of its slots with
+first population draw `1432476071`. The 1.26.10 silence chest at
+`(-4790,-49,-7262)` matches all 13 of its slots using its saved seed
+`695717252`. In 1.26.30, the opened target chest at `(4417,-49,3488)` matches
+all 13 observed slots from population offset 509 seed `634118995`; its
+unopened seed record was not retained, and the roll-order correction explains
+the match. In 1.26.50, the opened target chest at `(-4852,-47,1660)` matches all
+18 observed slots from chunk `(-304,103)` population offset 1 seed
+`1830499872`; its chunk's earlier city chest retains offset-0 seed `325051378`.
+
+For example, the following estimates a candidate and generates the inventory
+for an independently known ice-box loot seed:
+
+```c
+#include <stdio.h>
+#include "bedrock_noise.h"
+#include "bedrock_loot.h"
+
+int main(void)
+{
+    BedrockAncientCityClimateModel climate;
+    BedrockAncientCityCandidateEstimate candidate;
+    BedrockLootInventory inventory;
+    if (initBedrockAncientCityClimateModel(MCBE_1_19_0, &climate, 1) == BEDROCK_OK &&
+        estimateBedrockAncientCityCandidateBiomeModel(&climate, -5, -5, &candidate) == BEDROCK_OK)
+        printf("Candidate %d, %d; estimated Deep Dark: %d\n",
+               candidate.candidate.x, candidate.candidate.z, candidate.deepDark);
+    if (generateBedrockAncientCityInventoryModel(MCBE_1_19_0,
+            BEDROCK_ANCIENT_CITY_ICE_BOX, 177918990, &inventory) == BEDROCK_OK)
+        printf("Occupied slots: %zu\n", inventory.occupiedSlots);
+    return 0;
+}
+```
+
+`bedrock_ancient_city.h` adds a bounded area search,
+`findBedrockAncientCityChestsModel()`, returning candidate start/rotation/center
+metadata, the experimental Deep Dark estimate certificate and modeled chest
+predictions for every candidate whose chunk origin lies in an inclusive block
+rectangle. It accepts 1.19.0, 1.20.0, 1.21.0, 1.21.90, 1.21.130, 1.26.10,
+1.26.30 or 1.26.50 and can optionally require the experimental Deep Dark
+estimate or a proven climate certificate. It still does
+not model biome cache/blending, terrain, block placement, overlapping
+structures or loot seeds.
+
+`getBedrockAncientCityChestSeedModel()` requires an **explicit number of prior
+draws** from the chunk's shared population stream. The city chest list's
+`earlierCityChests` is not that number: mineshafts and other world generation
+can consume hundreds of earlier draws. Automatic world-to-chest seed and loot
+prediction are not implemented. The game's enchantment thread-local RNG is
+seeded lazily from `std::random_device`, so enchantment results are not
+deterministic from the world or loot seed. See [the ancient-city notes](docs/bedrock-ancient-city.md)
+for observations, reproducible audits and remaining limitations.
+
+Bedrock 1.18.30 default biomes in all three dimensions are available at scales 1, 4, 16, 64 and 256
+through `bedrock.h`:
+
+```C
+BedrockGenerator g;
+int biome;
+if (setupBedrockGenerator(&g, MCBE_1_18_30, 0) == BEDROCK_OK &&
+    applyBedrockSeed(&g, DIM_OVERWORLD, 1) == BEDROCK_OK &&
+    getBedrockBiomeAt(&g, 1, 0, 63, 0, &biome) == BEDROCK_OK)
+    printf("Biome: %d\n", biome);
+```
+
+Shipwreck work is available through `bedrock_shipwreck.h` and `bedrock_loot.h`:
+20 installed-template metadata records, explicit template/rotation/origin bounds
+and chest geometry, all three 1.18.30 loot-table definitions, and an experimental
+loot model accepting an independent `BedrockRandom`, plus an empty-chest
+inventory model from an explicit saved loot seed. The corrected RNG consumption
+and slot pipeline match all 27 slots of one opened 1.18.30 game chest. This does **not**
+yet predict variants or chest loot from the world seed. Supply loot and stew
+variants are modeled, but a roll selecting enchanted armor returns `UNSUPPORTED`
+without changing output or RNG. Map-chest items and slots are modeled, with a
+non-NULL `mapDestination` marking unresolved exploration-map targets and NBT.
+One map chest now matches all 27 saved slots (including empty slots); supply
+inventories still need game verification. Map target search, map
+NBT, enchantments and world-to-chest seeding remain unimplemented.
+Native template choice, wood-palette/provisional-chest-seed draws, and
+chest-marker chance/seed draws are exposed as separate experimental stages from
+explicit placement RNG states. The template RNG stage requires a caller-supplied
+count of seedless chests actually placed. Beach choice
+excludes upside-down templates; supply/treasure markers can remove their chests.
+`getBedrockStructurePopulationSeedModel` derives the initial shared Overworld
+structure stream seed from the low 32 world-seed bits. Earlier intersecting
+structures can consume that stream before a shipwreck; their draw counts are
+not predicted, so this still does not derive shipwreck/chest state end to end.
+Native marker-container traversal is also modeled from an explicit insertion
+list; template-loader insertion order and placement filtering remain unresolved.
+See [shipwreck implementation and evidence](docs/bedrock-shipwreck-loot.md).
+
+`bedrock_mineshaft.h` adds explicit-input normal-mineshaft height adjustment,
+height rejection, support RNG and rail-corridor RNG stages. Callers supply
+construction state/bounds or placement-time environment/population state.
+`buildBedrockMineshaftLayoutModel` constructs normal piece layouts from an
+explicit construction RNG, including collision checks, piece order and flags.
+`getBedrockMineshaftStartModel` derives RNG start eligibility and construction
+state from the world seed. Normal/mesa classification, placement-time state
+and general earlier-structure population consumption remain unresolved.
+See [mineshaft stage evidence and limits](docs/bedrock-mineshafts.md).
+
+`bedrock_stronghold.h` adds an explicit-input stronghold layout attempt,
+including native height adjustment, branch variants, doorway rolls and chest
+attempt coordinates. `buildBedrockSelectedStrongholdLayoutModel` derives setup
+from a world seed at an already selected chunk with initialized eligibility.
+Population RNG stages cover all thirteen stronghold piece types, including
+conditional chest seeds, stone details, webs, torches and portal-eye rolls.
+Cold eligibility's native scan/RNG schedule is available with an explicit
+village-acceptance callback. Native village biome/height acceptance and general
+placement-time state remain unresolved.
+`checkBedrockVillageBiomeVolumeModel` implements the native 3D village sample
+footprint using the backend's biome model and caller-supplied height/bounds.
+`getBedrockVillageHeightFromTerrainModel` implements the native fallback height
+scan from an explicit final native terrain offset/factor pair.
+`estimateBedrockVillageHeight` and
+`initializeBedrockStrongholdEligibilityEstimate` connect these stages to a
+seeded world using native-derived climate initialization and float spline math.
+Height caches, blending and full world parity remain unverified.
+`bedrock_noise.h` supplies native-derived float32 noise math from initialized
+noise objects; the village-height estimate uses it. Explicit-stream Perlin and
+default seeded climate constructors are also available. Public Overworld biome
+queries and the native village footprint use this climate and default tree; see
+[noise construction evidence](docs/bedrock-noise.md).
+`sampleBedrockClimatePointModel` exposes native-derived block-point climate
+inputs, including the native block-Y depth and float quantization. The native
+biome classifier uses the audited 7,578-entry default table and mapped biome IDs.
+An explicit-tree native classifier lookup model covers seven-axis distances
+and cached ties. A portable native ordering model covers midpoint keys and
+introsort/heap ties. The complete constructed tree has independent model checks.
+The estimate also uses native float Hermite evaluation, including exact-knot
+selection. The factor and default offset graphs have independent
+native-transcribed fixture coverage, including Bedrock's offset-constructor
+float constants and operation order.
+See [stronghold construction evidence](docs/bedrock-strongholds.md).
+
+`genBedrockBiomes()` fills a caller-owned array for a `Range`, with an explicit
+output capacity. Biome IDs use this library's normalized `BiomeID` values.
+Scale 1 uses block coordinates. At all other scales, Y remains in quart units;
+X/Z use the selected horizontal map scale. Coarse maps sample Overworld cell
+centers and Nether cell corners, retaining exact shifted biome sampling.
+Point and volume queries agree; a coarse cell is a sample, not a majority vote.
+Scaled X/Z must fit the coordinate limits documented in `bedrock.h`.
+Overworld queries use native block positions without Java Voronoi zoom and
+require mapped X/Z within +/-30,000,000 blocks. Broad direct game parity remains
+unverified; structure-area/search geometry and terrain estimates retain
+documented reference approximations, using native Overworld biome classification.
+Nonzero generator flags are
+unsupported. Initialize each `BedrockGenerator`
+at its final address and do not copy it, because it contains internal pointers.
+Use `applyBedrockSeed(&g, DIM_NETHER, seed)` to select the Nether; the same
+point/volume APIs then query Nether biomes. Switching back to `DIM_OVERWORLD`
+reinitializes that dimension with the supplied seed.
+Use `DIM_END` for the End: every biome query returns `the_end`.
+`End_City` candidates include the central-radius exclusion. Default viability
+leaves terrain pending; `BEDROCK_VIABILITY_USE_ESTIMATES` adds the reference's
+highlands/midlands terrain-region filter, marked `BEDROCK_CHECK_END_REGION`
+and approximate. `getBedrockEndTerrainRegion()` exposes that model separately
+from actual biomes, within +/-16,000,000 blocks.
+`BEDROCK_VIABILITY_USE_END_HEIGHT` adds a separate four-corner surface-height
+estimate within +/-250,000 blocks; combine the flags to apply both filters.
+`estimateBedrockEndCityTerrain()` exposes corner heights and rotation directly.
+Height results mark `BEDROCK_CHECK_TERRAIN` checked and approximate, with exact
+terrain and End-city game verification still pending.
+
+Standalone Bedrock helpers are available through `bedrock.h` for slime chunks
+and selected 1.18.30 structure candidates:
+
+```C
+Pos p;
+int status = getBedrockStructureCandidate(MCBE_1_18_30, Village,
+    1, 0, 0, &p); // seed 1, region (0, 0)
+if (status == BEDROCK_OK)
+    printf("Candidate chunk origin: %d, %d\n", p.x, p.z);
+```
+
+`getBedrockStaticStrongholdCandidate()` implements the reference's static
+regional stronghold path, returning chunk origins or `BEDROCK_NO_CANDIDATE`.
+`findBedrockVillageStrongholds()` returns the first three reference village-linked
+positions, in order, with the supporting village's approximate viability checks.
+It takes a total search-window budget and writes all three results only on
+success; `BEDROCK_SEARCH_LIMIT` means retry with a larger budget. For example:
+
+```C
+BedrockVillageStronghold strongholds[3];
+int status = findBedrockVillageStrongholds(&g, 10000, strongholds);
+if (status == BEDROCK_OK)
+    for (int i = 0; i < 3; i++)
+        printf("Village-linked candidate: %d, %d\n",
+            strongholds[i].candidate.x, strongholds[i].candidate.z);
+```
+
+Both paths have reference-code coverage and no in-game verification yet.
+`findBedrockStrongholdsInArea()` combines them in an inclusive rectangle of
+block coordinates, filtering by candidate chunk origins and merging duplicates:
+
+```C
+BedrockStrongholdCandidate area[64];
+size_t count;
+int status = findBedrockStrongholdsInArea(&g, -10000, -10000, 10000, 10000,
+    256, 10000, area, 64, &count); // static-region and village-window budgets
+if (status == BEDROCK_OK)
+    for (size_t i = 0; i < count; i++)
+        printf("Candidate: %d, %d (sources %u)\n",
+            area[i].candidate.x, area[i].candidate.z, area[i].sources);
+```
+
+Passing `NULL, 0` as the output/capacity counts results. An insufficient buffer
+returns `BEDROCK_INSUFFICIENT_CAPACITY` and the required count, leaving the buffer
+unchanged. Budget exhaustion preserves both buffer and count. Source flags
+identify static and/or village-linked predictions; linked results retain village
+diagnostics. `findNearestBedrockStronghold()` ranks the same two paths inside
+an inclusive circle, using exact squared horizontal distance to chunk origins:
+
+```C
+BedrockStrongholdCandidate nearest;
+uint64_t distanceSquared;
+int status = findNearestBedrockStronghold(&g, 0, 0, 10000, 256, 10000,
+    &nearest, &distanceSquared);
+```
+
+Equal distances prefer smaller X, then Z. `BEDROCK_NO_CANDIDATE` means the
+completed radius search is empty; `BEDROCK_SEARCH_LIMIT` means the supplied
+budgets were insufficient. Both preserve outputs. Generic `Stronghold`
+candidate/viability queries remain unsupported. These are model predictions
+measured to chunk origins, not `/locate` anchors or generation guarantees.
+
+`getBedrockStructureCandidate()` only computes placement. Filter its results
+with the seeded world's viability API:
+
+```C
+BedrockStructureViability v;
+if (checkBedrockStructureViability(&g, Village, 152, 808, &v) == BEDROCK_OK &&
+    v.state == BEDROCK_VIABILITY_POSSIBLE)
+    printf("Candidate passed available checks; pending mask: %u\n", v.pending);
+```
+
+The result reports applied, failed, approximate, and pending checks. It covers
+Overworld biome rules, surrounding biome areas, and monument exclusions for
+shipwrecks/ocean ruins. Terrain checks remain pending for all types, and
+the default mode leaves mansion height-dependent biome checks pending. Area rules use the
+reference's horizontal-plane approximation; inspect `approximate` even when a
+candidate is rejected. Passing these checks does not guarantee a structure.
+
+In a Nether-seeded world the viability API also accepts `Fortress`, `Bastion`,
+and `Ruined_Portal_N`. It checks region selection and uses the rotated bastion
+starting-piece center to reject basalt deltas. Structure types from the wrong
+dimension return `BEDROCK_UNSUPPORTED`.
+
+To enable the reference's mansion-height and pyramid-footprint estimates:
+
+```C
+Pos mansion;
+int status = getBedrockStructureCandidate(g.release, Mansion, g.seed, 0, 0, &mansion);
+if (status == BEDROCK_OK)
+    status = checkBedrockStructureViabilityWithOptions(&g, Mansion,
+        mansion.x, mansion.z, BEDROCK_VIABILITY_USE_ESTIMATES, &v);
+```
+
+This mode can reject candidates using approximate checks. It keeps exact
+terrain pending; check `approximate` and `pending` when interpreting results.
+`estimateBedrockSurfaceHeight()` and `estimateBedrockStructureTerrain()` also
+expose the underlying estimates independently. The default API is unchanged.
+
+These helpers match a pinned reference implementation, with limited
+client observations so far. See [Bedrock backend progress](docs/bedrock-reference.md)
+for supported types, RNG details, fixture provenance, and client test commands.
+
+To build and run the automated tests:
+
+```sh
+cmake -S . -B build -DCUBIOMES_BUILD_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
 ## Java bindings
 I have set up the automatic creation of Java bindings based on commits to the master branch. See the [java-bindings](https://github.com/xpple/cubiomes/tree/java-bindings) branch for more information.
 

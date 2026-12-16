@@ -48,8 +48,27 @@ extern "C"
 /// Biome Generation
 ///=============================================================================
 
+enum GeneratorStatus
+{
+    GENERATOR_OK = 0,
+    GENERATOR_INVALID_ARGUMENT,
+    GENERATOR_UNSUPPORTED,
+};
+
 /**
- * Sets up a biome generator for a given MC version. The 'flags' can be used to
+ * Checked, edition-aware setup. Returns a GeneratorStatus.
+ * Java releases use MCVersion; Bedrock releases use BedrockVersion.
+ * Bedrock 1.18.30 returns GENERATOR_UNSUPPORTED here: Generator is the Java
+ * type. Use setupBedrockGenerator() from bedrock.h for Bedrock biome queries.
+ * Invalid editions/releases or a null generator return
+ * GENERATOR_INVALID_ARGUMENT. On failure, *g is left unchanged.
+ * On success, use applySeed() before querying the generator.
+ * Java flags have the same meaning as in setupGenerator().
+ */
+int setupGeneratorForVersion(Generator *g, WorldgenVersion version, uint32_t flags);
+
+/**
+ * Sets up a Java biome generator for a given MCVersion. The 'flags' can be used to
  * control LARGE_BIOMES or to FORCE_OCEAN_VARIANTS to enable ocean variants at
  * scales higher than normal.
  */

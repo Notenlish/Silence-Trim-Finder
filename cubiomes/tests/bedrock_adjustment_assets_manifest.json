@@ -1,0 +1,618 @@
+{
+  "biomes": [
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "sea_floor_material": {
+              "name": "minecraft:netherrack",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:netherrack",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.1,
+          "noise_range": [
+            0.4,
+            1.0
+          ]
+        },
+        {
+          "materials": {
+            "sea_floor_material": {
+              "name": "minecraft:nether_wart_block",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:nether_wart_block",
+              "states": {}
+            }
+          },
+          "noise_range": [
+            -0.75,
+            -0.5
+          ]
+        }
+      ],
+      "biome": "crimson_forest",
+      "sha256": "3225f65b4bd60f890ae4fd4adbae0967ceeae43868b0a47c4e11fa01803696dd",
+      "source": "crimson_forest.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:stone",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:stone",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.121,
+            1.0
+          ]
+        }
+      ],
+      "biome": "extreme_hills",
+      "sha256": "15d44d3e67684501b9a593b72acf826c6f07ad61511ce7e1f5436c5b9213e162",
+      "source": "extreme_hills.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -1.0,
+            -0.012
+          ]
+        },
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.024,
+            1.0
+          ]
+        }
+      ],
+      "biome": "extreme_hills_mutated",
+      "sha256": "b0df384ac709f727ad57e63d94f08d9d00da7ac67625217143ff2a195dd421aa",
+      "source": "extreme_hills_mutated.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -1.0,
+            -0.012
+          ]
+        },
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.024,
+            1.0
+          ]
+        }
+      ],
+      "biome": "extreme_hills_plus_trees_mutated",
+      "sha256": "4d912f0fa77e81148800f0c9d9ec7471a292e47db7912434ad1c9e31bddbec45",
+      "source": "extreme_hills_plus_trees_mutated.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:packed_ice",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -0.5,
+            0.2
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:packed_ice",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.0,
+            0.2
+          ]
+        },
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:ice",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.5,
+          "noise_range": [
+            -0.0625,
+            0.025
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:ice",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.5,
+          "noise_range": [
+            0.0,
+            0.025
+          ]
+        }
+      ],
+      "biome": "frozen_peaks",
+      "sha256": "a69b7d67b21b6842f908b444c2328aa77c065e3b607f709329ec67a2e68e952f",
+      "source": "frozen_peaks.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:powder_snow",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.1,
+          "noise_range": [
+            0.35,
+            0.6
+          ]
+        },
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:powder_snow",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.1,
+          "noise_range": [
+            0.45,
+            0.58
+          ]
+        }
+      ],
+      "biome": "grove",
+      "sha256": "287e3dc8b5bb86382b023090de89cd81a99154549845c2e3908ce6ba48cd8501",
+      "source": "grove.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "height_range": [
+            "variable.sea_level - 3",
+            "variable.sea_level + 2"
+          ],
+          "materials": {
+            "sea_floor_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.03125,
+          "noise_range": [
+            -1.0,
+            -0.4
+          ]
+        },
+        {
+          "height_range": [
+            "variable.sea_level - 3",
+            "variable.sea_level + 2"
+          ],
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:soul_sand",
+              "states": {}
+            },
+            "sea_floor_material": {
+              "name": "minecraft:soul_sand",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:soul_sand",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.03125,
+          "noise_range": [
+            0.4,
+            1.0
+          ]
+        }
+      ],
+      "biome": "hell",
+      "sha256": "c69a5eea3a82f7caf136a6107f38328a58796c90f94342c402b5d32050e8a25d",
+      "source": "hell.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:dirt",
+              "states": {
+                "dirt_type": "coarse"
+              }
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.212,
+            1.0
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:podzol",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -0.115,
+            0.212
+          ]
+        }
+      ],
+      "biome": "mega_taiga",
+      "sha256": "1afa055d53a40cd9a96ec6b8e821614c2a086871223a6e89e8540a428fa5a9ab",
+      "source": "mega_taiga.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:dirt",
+              "states": {
+                "dirt_type": "coarse"
+              }
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.212,
+            1.0
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:podzol",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -0.115,
+            0.212
+          ]
+        }
+      ],
+      "biome": "mega_taiga_hills",
+      "sha256": "2277ce9629bd735bb5e7c90105d662ddf0f2a4c1caa1b78ce465ae4aee818135",
+      "source": "mega_taiga_hills.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:dirt",
+              "states": {
+                "dirt_type": "coarse"
+              }
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.212,
+            1.0
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:podzol",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -0.115,
+            0.212
+          ]
+        }
+      ],
+      "biome": "redwood_taiga_hills_mutated",
+      "sha256": "6b8911c8dc32265d283a37aaa0b2f1af40fe2b6756960f469b500475aad39c35",
+      "source": "redwood_taiga_hills_mutated.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:dirt",
+              "states": {
+                "dirt_type": "coarse"
+              }
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.212,
+            1.0
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:podzol",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -0.115,
+            0.212
+          ]
+        }
+      ],
+      "biome": "redwood_taiga_mutated",
+      "sha256": "a3958836a2d0ce0077f9b38a793a0feab57f1a0ede175d32dbc5f6dc20ed600f",
+      "source": "redwood_taiga_mutated.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:stone",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:stone",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.212,
+            1.0
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:dirt",
+              "states": {
+                "dirt_type": "coarse"
+              }
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -0.061,
+            0.212
+          ]
+        }
+      ],
+      "biome": "savanna_mutated",
+      "sha256": "e6a897988f682a706b5910067a1de9e4e278ff480001b9461af492b0729d21bc",
+      "source": "savanna_mutated.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:stone",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:stone",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            0.212,
+            1.0
+          ]
+        },
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:dirt",
+              "states": {
+                "dirt_type": "coarse"
+              }
+            }
+          },
+          "noise_frequency_scale": 0.0625,
+          "noise_range": [
+            -0.061,
+            0.212
+          ]
+        }
+      ],
+      "biome": "savanna_plateau_mutated",
+      "sha256": "069624c8c239e8784728e8713a39a6ef595f8b342e6aa623967e82c1307e53c4",
+      "source": "savanna_plateau_mutated.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "top_material": {
+              "name": "minecraft:powder_snow",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.1,
+          "noise_range": [
+            0.35,
+            0.6
+          ]
+        },
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:powder_snow",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.1,
+          "noise_range": [
+            0.45,
+            0.58
+          ]
+        }
+      ],
+      "biome": "snowy_slopes",
+      "sha256": "3ae4f07e00c0537fbbcfc7f7c5e6e665ceadc8c2d3be7ca32267581c2885ab53",
+      "source": "snowy_slopes.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:gravel",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.03175,
+          "noise_range": [
+            -0.05,
+            0.05
+          ]
+        }
+      ],
+      "biome": "stone_beach",
+      "sha256": "6cb6b65a45454889a017d7e298d59ba21d5f29c102863edc62d0992d2685b798",
+      "source": "stone_beach.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "mid_material": {
+              "name": "minecraft:calcite",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:calcite",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.015,
+          "noise_range": [
+            -0.0125,
+            0.0125
+          ]
+        }
+      ],
+      "biome": "stony_peaks",
+      "sha256": "de7b1e57cccebf6927ccecef2a055a217bd55fddf00f18132753b6d5e9c29eec",
+      "source": "stony_peaks.biome.json"
+    },
+    {
+      "adjustments": [
+        {
+          "materials": {
+            "sea_floor_material": {
+              "name": "minecraft:netherrack",
+              "states": {}
+            },
+            "top_material": {
+              "name": "minecraft:netherrack",
+              "states": {}
+            }
+          },
+          "noise_frequency_scale": 0.1,
+          "noise_range": [
+            0.4,
+            1.0
+          ]
+        }
+      ],
+      "biome": "warped_forest",
+      "sha256": "0c2a9b6779344d4a23c1aae665d451c1a95ed9a5ee7376833cd1fa414f9c6557",
+      "source": "warped_forest.biome.json"
+    }
+  ]
+}

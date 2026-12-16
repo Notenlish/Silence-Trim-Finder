@@ -21,12 +21,12 @@ jobs:
       - name: Compile shared library (ubuntu-latest)
         if: matrix.os == 'ubuntu-latest'
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCUBIOMES_BUILD_TESTS=ON
           cmake --build build --config Release
       - name: Compile shared library (macos-latest)
         if: matrix.os == 'macos-latest'
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCUBIOMES_BUILD_TESTS=ON -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
           cmake --build build --config Release
       - name: Set up MSYS2 (windows-latest)
         if: matrix.os == 'windows-latest'
@@ -42,8 +42,16 @@ jobs:
         if: matrix.os == 'windows-latest'
         shell: msys2 {0}
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCUBIOMES_BUILD_TESTS=ON
           cmake --build build --config Release
+
+      - name: Test Java and Bedrock APIs
+        if: matrix.os != 'windows-latest'
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Test Java and Bedrock APIs (windows-latest)
+        if: matrix.os == 'windows-latest'
+        shell: msys2 {0}
+        run: ctest --test-dir build -C Release --output-on-failure
 
       - name: Capture shared library (ubuntu-latest)
         if: matrix.os == 'ubuntu-latest'

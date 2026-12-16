@@ -60,6 +60,29 @@ int mapOceanMixMod(const Layer * l, int * out, int x, int z, int w, int h)
     return 0;
 }
 
+int setupGeneratorForVersion(Generator *g, WorldgenVersion version, uint32_t flags)
+{
+    if (!g)
+        return GENERATOR_INVALID_ARGUMENT;
+
+    switch (version.edition)
+    {
+    case MC_EDITION_JAVA:
+        if (version.release <= MC_UNDEF || version.release > MC_NEWEST)
+            return GENERATOR_INVALID_ARGUMENT;
+        setupGenerator(g, version.release, flags);
+        return GENERATOR_OK;
+
+    case MC_EDITION_BEDROCK:
+        if (version.release == MCBE_1_18_30)
+            return GENERATOR_UNSUPPORTED;
+        return GENERATOR_INVALID_ARGUMENT;
+
+    default:
+        return GENERATOR_INVALID_ARGUMENT;
+    }
+}
+
 void setupGenerator(Generator *g, int mc, uint32_t flags)
 {
     g->mc = mc;

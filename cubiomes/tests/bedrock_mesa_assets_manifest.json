@@ -1,0 +1,244 @@
+{
+  "biomes": [
+    {
+      "biome": "mesa",
+      "component": {
+        "bryce_pillars": false,
+        "clay_material": {
+          "name": "minecraft:stained_hardened_clay",
+          "states": {}
+        },
+        "foundation_material": {
+          "name": "minecraft:stone",
+          "states": {}
+        },
+        "hard_clay_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "has_forest": false,
+        "mid_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "sea_floor_depth": 7,
+        "sea_floor_material": {
+          "name": "minecraft:gravel",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:water",
+          "states": {}
+        },
+        "top_material": {
+          "name": "minecraft:sand",
+          "states": {
+            "sand_type": "red"
+          }
+        }
+      },
+      "sha256": "055e8b5a3f70ed61196797835899377600bb5b794da9dcb39042959acbdb2e7b",
+      "source": "mesa.biome.json"
+    },
+    {
+      "biome": "mesa_bryce",
+      "component": {
+        "bryce_pillars": true,
+        "clay_material": {
+          "name": "minecraft:stained_hardened_clay",
+          "states": {}
+        },
+        "foundation_material": {
+          "name": "minecraft:stone",
+          "states": {}
+        },
+        "hard_clay_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "has_forest": false,
+        "mid_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "sea_floor_depth": 7,
+        "sea_floor_material": {
+          "name": "minecraft:gravel",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:water",
+          "states": {}
+        },
+        "top_material": {
+          "name": "minecraft:sand",
+          "states": {
+            "sand_type": "red"
+          }
+        }
+      },
+      "sha256": "9fe1a2fddba983051856b5aebe714b741b2b317b4e2ad6a952f4ad699847f390",
+      "source": "mesa_bryce.biome.json"
+    },
+    {
+      "biome": "mesa_plateau",
+      "component": {
+        "bryce_pillars": false,
+        "clay_material": {
+          "name": "minecraft:stained_hardened_clay",
+          "states": {}
+        },
+        "foundation_material": {
+          "name": "minecraft:stone",
+          "states": {}
+        },
+        "hard_clay_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "has_forest": false,
+        "mid_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "sea_floor_depth": 7,
+        "sea_floor_material": {
+          "name": "minecraft:gravel",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:water",
+          "states": {}
+        },
+        "top_material": {
+          "name": "minecraft:sand",
+          "states": {
+            "sand_type": "red"
+          }
+        }
+      },
+      "sha256": "f7d4b70d6743cac6f46ce09f20901ca8994cc459ac10061bee2649ad8c2b003f",
+      "source": "mesa_plateau.biome.json"
+    },
+    {
+      "biome": "mesa_plateau_mutated",
+      "component": {
+        "bryce_pillars": false,
+        "clay_material": {
+          "name": "minecraft:stained_hardened_clay",
+          "states": {}
+        },
+        "foundation_material": {
+          "name": "minecraft:stone",
+          "states": {}
+        },
+        "hard_clay_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "has_forest": false,
+        "mid_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "sea_floor_depth": 7,
+        "sea_floor_material": {
+          "name": "minecraft:gravel",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:water",
+          "states": {}
+        },
+        "top_material": {
+          "name": "minecraft:sand",
+          "states": {
+            "sand_type": "red"
+          }
+        }
+      },
+      "sha256": "b4c55fe8deaff7c88906c96070fc614492cbd22de0efafb9e12225e2667a71ec",
+      "source": "mesa_plateau_mutated.biome.json"
+    },
+    {
+      "biome": "mesa_plateau_stone",
+      "component": {
+        "bryce_pillars": false,
+        "clay_material": {
+          "name": "minecraft:stained_hardened_clay",
+          "states": {}
+        },
+        "foundation_material": {
+          "name": "minecraft:stone",
+          "states": {}
+        },
+        "hard_clay_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "has_forest": true,
+        "mid_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "sea_floor_depth": 7,
+        "sea_floor_material": {
+          "name": "minecraft:gravel",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:water",
+          "states": {}
+        },
+        "top_material": {
+          "name": "minecraft:sand",
+          "states": {
+            "sand_type": "red"
+          }
+        }
+      },
+      "sha256": "12b5a40de779e3d66f1f7f221b0a350658368a52328ec6d1a18b970e3706070b",
+      "source": "mesa_plateau_stone.biome.json"
+    },
+    {
+      "biome": "mesa_plateau_stone_mutated",
+      "component": {
+        "bryce_pillars": false,
+        "clay_material": {
+          "name": "minecraft:stained_hardened_clay",
+          "states": {}
+        },
+        "foundation_material": {
+          "name": "minecraft:stone",
+          "states": {}
+        },
+        "hard_clay_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "has_forest": false,
+        "mid_material": {
+          "name": "minecraft:hardened_clay",
+          "states": {}
+        },
+        "sea_floor_depth": 7,
+        "sea_floor_material": {
+          "name": "minecraft:gravel",
+          "states": {}
+        },
+        "sea_material": {
+          "name": "minecraft:water",
+          "states": {}
+        },
+        "top_material": {
+          "name": "minecraft:sand",
+          "states": {
+            "sand_type": "red"
+          }
+        }
+      },
+      "sha256": "0fed604e7174fefdaf6b89a98b804658947539f06f49aa9866999040fd8da21c",
+      "source": "mesa_plateau_stone_mutated.biome.json"
+    }
+  ]
+}
